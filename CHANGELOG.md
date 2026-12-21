@@ -1,5 +1,11 @@
 # SyTube Changelog
 
+## 1.23.0 — 2026-12-22
+
+### Added
+
+- Liquid glass theme (from the MeeTube sample): frosted glass bottom sheets, glass press highlights, capsule glass switches, neon-ring loader, rounded snackbars, and glass surfaces for cards/pills — plus a Settings > Appearance > Liquid glass toggle (respects Battery Saver lite mode).
+
 ## 1.22.0 — 2026-11-17
 
 ### Added

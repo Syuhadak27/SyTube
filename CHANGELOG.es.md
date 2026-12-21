@@ -1,5 +1,11 @@
 # SyTube — Novedades
 
+## 1.23.0 — 2026-12-22
+
+### Cambios
+
+- Tema Liquid glass (de la muestra MeeTube): hojas inferiores con glass esmerilado, resaltado de pulsación de cristal, switches cápsula de cristal, cargador de anillo neón, snackbars redondeados y superficies de cristal para tarjetas/pills — además de un ajuste en Ajustes > Apariencia > Liquid glass (respeta el modo ligero de Ahorro de batería).
+
 ## 1.22.0 — 2026-11-17
 
 ### Cambios

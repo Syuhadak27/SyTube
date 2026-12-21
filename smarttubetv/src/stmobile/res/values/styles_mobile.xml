@@ -24,7 +24,30 @@
       stays dark in both, like YouTube's: its chrome uses the fixed mobile_player_* colours.
     -->
     <style name="Theme.NewTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/mobile_color_primary</item>
+        <!-- SyTube liquid glass (from SAMPLE-TEMA MeeTube): the app has its own dark side; a system's
+             force dark lightened text but not the glass under it. -->
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:scrollViewStyle">@style/Widget.MeeTube.NoScrollbars.ScrollView</item>
+        <item name="android:listViewStyle">@style/Widget.MeeTube.NoScrollbars.ListView</item>
+        <!-- Splash: blank system splash; our own launch surface follows. -->
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_play_still</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/mobile_color_background</item>
+        <item name="android:windowSplashScreenAnimationDuration" tools:targetApi="31">0</item>
+        <item name="meetubeLoader">@drawable/avd_neon_ring</item>
+        <!-- Liquid glass press: a press lights like glass everywhere, no system ripple. -->
+        <item name="android:selectableItemBackground">@drawable/glass_press</item>
+        <item name="selectableItemBackground">@drawable/glass_press</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/glass_press_round</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/glass_press_round</item>
+        <item name="colorControlHighlight">@color/glass_press_core</item>
+        <item name="android:colorControlHighlight">@color/glass_press_core</item>
+        <item name="android:progressBarStyle">@style/Widget.MeeTube.Loader</item>
+        <item name="android:progressBarStyleLarge">@style/Widget.MeeTube.Loader.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Widget.MeeTube.Loader.Small</item>
+        <!-- Ember accent by default (ThemeOverlay.MeeTube.Accent.* carry the other palettes). -->
+        <item name="meetubeAccent">#FFFF453A</item>
+        <item name="meetubeAccentDeep">#FFD7372D</item>
+        <item name="colorPrimary">?attr/meetubeAccent</item>
         <item name="colorPrimaryDark">@color/mobile_color_primary_dark</item>
         <!-- Selection controls (checkbox, radio, switch, text caret) and any untinted
              indeterminate ProgressBar read the accent. Left at the framework default this
@@ -80,6 +103,9 @@
              light one) in the app's ink, not red - "Sign in" / "Undo" / "View" are choices,
              not alarms. -->
         <item name="snackbarButtonStyle">@style/Widget.NewTube.Snackbar.Action</item>
+        <!-- SyTube liquid glass: rounded snackbars and capsule glass switches everywhere. -->
+        <item name="snackbarStyle">@style/Widget.MeeTube.Snackbar</item>
+        <item name="switchStyle">@style/Widget.MeeTube.Switch</item>
     </style>
 
     <style name="Widget.NewTube.Snackbar.Action" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
@@ -133,18 +159,19 @@
       the colour runs under the gesture bar to the display edge.
     -->
     <style name="Widget.NewTube.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
-        <item name="android:background">@android:color/transparent</item>
-        <item name="backgroundTint">@android:color/transparent</item>
-        <item name="elevationOverlayEnabled">false</item>
+        <item name="backgroundTint">@color/meetube_sheet_glass</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.NewTube.BottomSheet</item>
+        <!-- SyTube liquid glass: Material squares the top corners off once expanded; keep them round. -->
+        <item name="shouldRemoveExpandedCorners">false</item>
+        <item name="android:maxWidth">@dimen/meetube_sheet_max_width</item>
     </style>
 
     <style name="ShapeAppearance.NewTube.BottomSheet" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">24dp</item>
-        <item name="cornerSizeTopRight">24dp</item>
-        <item name="cornerSizeBottomLeft">0dp</item>
-        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">28dp</item>
+        <item name="cornerSizeBottomRight">28dp</item>
     </style>
 
     <!--
@@ -267,7 +294,7 @@
     </style>
 
     <style name="MobileAlertDialogShape" parent="ShapeAppearance.MaterialComponents.MediumComponent">
-        <item name="cornerSize">24dp</item>
+        <item name="cornerSize">28dp</item>
     </style>
 
     <style name="MobileAlertDialogBody" parent="MaterialAlertDialog.MaterialComponents.Body.Text">
@@ -504,5 +531,98 @@
         <item name="android:layout_marginStart">12dp</item>
         <item name="android:layout_marginTop">8dp</item>
         <item name="android:background">@drawable/bg_skeleton_block</item>
+    </style>
+
+    <!-- SyTube liquid glass (from SAMPLE-TEMA MeeTube): snackbar, scrollbars, loaders, switches. -->
+    <style name="Widget.MeeTube.Snackbar" parent="Widget.MaterialComponents.Snackbar">
+        <item name="shapeAppearance">@style/ShapeAppearance.MeeTube.Round</item>
+    </style>
+
+    <style name="ShapeAppearance.MeeTube.Round" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="Widget.MeeTube.NoScrollbars.ScrollView" parent="android:Widget.ScrollView">
+        <item name="android:scrollbars">none</item>
+    </style>
+    <style name="Widget.MeeTube.NoScrollbars.ListView" parent="android:Widget.ListView">
+        <item name="android:scrollbars">none</item>
+    </style>
+
+    <string name="neon_ring_path" translatable="false">M12,4 A8,8 0 1,1 12,20 A8,8 0 1,1 12,4</string>
+
+    <style name="Widget.MeeTube.Loader" parent="android:Widget.Material.ProgressBar">
+        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
+    </style>
+    <style name="Widget.MeeTube.Loader.Large" parent="android:Widget.Material.ProgressBar.Large">
+        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
+    </style>
+    <style name="Widget.MeeTube.Loader.Small" parent="android:Widget.Material.ProgressBar.Small">
+        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
+    </style>
+
+    <style name="ThemeOverlay.MeeTube.Loader.Frosted" parent="">
+        <item name="meetubeLoader">@drawable/avd_frosted_ring</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.Cookie" parent="">
+        <item name="meetubeLoader">@drawable/meetube_loader</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.FrostedCookie" parent="">
+        <item name="meetubeLoader">@drawable/avd_frosted_cookie</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.LiquidRing" parent="">
+        <item name="meetubeLoader">@drawable/avd_liquid_ring</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.GlassOrb" parent="">
+        <item name="meetubeLoader">@drawable/avd_glass_orb</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.MorphingBlob" parent="">
+        <item name="meetubeLoader">@drawable/avd_morphing_blob</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.GlassOrbit" parent="">
+        <item name="meetubeLoader">@drawable/avd_glass_orbit</item>
+    </style>
+
+    <style name="ThemeOverlay.MeeTube.Accent.Ember" parent="">
+        <item name="meetubeAccent">#FFFF453A</item>
+        <item name="meetubeAccentDeep">#FFD7372D</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Sakura" parent="">
+        <item name="meetubeAccent">#FFFF2D87</item>
+        <item name="meetubeAccentDeep">#FFD61F6E</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Sunset" parent="">
+        <item name="meetubeAccent">#FFFF7A00</item>
+        <item name="meetubeAccentDeep">#FFC25E00</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Honey" parent="">
+        <item name="meetubeAccent">#FFFFC300</item>
+        <item name="meetubeAccentDeep">#FF9A7400</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Jade" parent="">
+        <item name="meetubeAccent">#FF1FD67A</item>
+        <item name="meetubeAccentDeep">#FF138A4F</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Ocean" parent="">
+        <item name="meetubeAccent">#FF0A84FF</item>
+        <item name="meetubeAccentDeep">#FF0062CC</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Amethyst" parent="">
+        <item name="meetubeAccent">#FF8E5CFF</item>
+        <item name="meetubeAccentDeep">#FF6E3FD9</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Accent.Pearl" parent="">
+        <item name="meetubeAccent">#FFF2F2F7</item>
+        <item name="meetubeAccentDeep">#FF48484A</item>
+    </style>
+
+    <style name="Widget.MeeTube.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="useMaterialThemeColors">false</item>
+        <item name="android:thumb">@drawable/meetube_switch_thumb</item>
+        <item name="track">@drawable/meetube_switch_track</item>
+        <item name="thumbTint">@null</item>
+        <item name="trackTint">@null</item>
+        <item name="android:background">@null</item>
     </style>
 </resources>

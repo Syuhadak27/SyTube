@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-     Bottom-nav icon/label tint: vibrant red #FF0033 when active/filled,
-     muted secondary when unselected.
--->
+<!-- MEETUBE(glass): the lit tab takes the accent, the rest sit at 68% (floating glass design).
+     The outline->filled icon swap (ic_nav_* state lists) still marks the active tab too. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true" android:color="#FF0033" />
-    <item android:state_selected="true" android:color="#FF0033" />
-    <item android:color="@color/mobile_color_on_surface_secondary" />
+    <item android:color="@color/mobile_color_primary" android:state_checked="true" />
+    <item android:color="@color/meetube_nav_inactive" />
 </selector>

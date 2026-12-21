@@ -71,6 +71,13 @@ final class AppPages {
                 .option(context.getString(R.string.mobile_theme_light), ThemeMode.LIGHT)
                 .option(context.getString(R.string.mobile_theme_dark), ThemeMode.DARK)
                 .bind(ThemeMode::get, mode -> ThemeMode.set(context, mode)));
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): off, every glass surface is a plain
+        // frosted blur (no lens, light or grain). Applies as surfaces redraw/reopen.
+        rows.add(SettingsRow.toggle(
+                context.getString(R.string.mobile_settings_liquid_glass),
+                context.getString(R.string.mobile_settings_liquid_glass_summary),
+                () -> com.newtube.mobile.ui.common.Glass.isLiquid(context),
+                enabled -> com.newtube.mobile.ui.common.Glass.setLiquid(context, enabled)));
 
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_appearance), rows);
     }

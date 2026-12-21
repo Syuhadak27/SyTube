@@ -42,6 +42,11 @@ public final class MobileSheets {
         frame.getLayoutParams().height = height;
         frame.requestLayout();
 
+        // SyTube liquid glass: frost this sheet over the page behind it (SheetGlass copies the
+        // page under the dialog window and blurs it under the sheet tint). Posted: the copy
+        // needs the frame laid out at its expanded height first.
+        frame.post(() -> SheetGlass.frost(dialog, true));
+
         BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(frame);
         behavior.setPeekHeight(height);
         behavior.setState(BottomSheetBehavior.STATE_EXPANDED);

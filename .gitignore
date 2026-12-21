@@ -78,3 +78,6 @@ tools/ui-audit/
 !keystore.properties
 !sytube-release.jks
 dist/
+
+# reference theme sample (local only, never tracked)
+SAMPLE-TEMA/

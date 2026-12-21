@@ -68,7 +68,7 @@
     <!-- NEWTUBE(theme): player chrome, the same in BOTH themes - the player stays dark like
          YouTube's: controls and chips over the video, the mini player, the cast overlays. -->
     <color name="mobile_player_on_video">#FFFFFF</color>
-    <color name="mobile_player_pill">#26FFFFFF</color>
+    <color name="mobile_player_pill">#6B18181C</color>
     <color name="mobile_player_cast_active">#4FC3F7</color>
 
     <!-- Apple design system: Light theme surfaces and borders. -->
@@ -88,4 +88,32 @@
     <!-- Music home hero wash (light theme). -->
     <color name="mobile_music_hero_start">#33FF0033</color>
     <color name="mobile_music_hero_end">#00FF0033</color>
+    <!-- SyTube liquid glass (from SAMPLE-TEMA MeeTube): glass tints/rims/sheen. -->
+    <color name="meetube_glass_tint">#66FAFAFA</color>
+    <color name="meetube_frost_tint">#B3FFFFFF</color>
+    <color name="meetube_glass_button">#12000000</color>
+    <color name="meetube_watch_card">#8CFFFFFF</color>
+    <color name="meetube_search_glass_tint">#D9F7F7F8</color>
+    <color name="meetube_dialog_glass_tint">#B8FFFFFF</color>
+    <color name="meetube_greet_glass_tint">#B3FFFFFF</color>
+    <color name="meetube_glass_pill_tint">#14000000</color>
+    <color name="meetube_sheet_glass">#D6FFFFFF</color>
+    <color name="meetube_sheet_mist">#B8F1F3F6</color>
+    <color name="meetube_glass_fill">#0D000000</color>
+    <color name="meetube_glass_stroke">#1A000000</color>
+    <color name="meetube_glass_rim">#1F000000</color>
+    <color name="meetube_glass_sheen">#80FFFFFF</color>
+    <color name="meetube_glass_selected">#14000000</color>
+    <color name="meetube_nav_inactive">#99000000</color>
+    <color name="meetube_nav_bloom_plain">#FF8E8E93</color>
+    <color name="meetube_bar_tint">#C7FFFFFF</color>
+    <color name="meetube_switch_off">#E3E3E8</color>
+    <color name="splash_tile_top">#1CFF453A</color>
+    <color name="splash_tile_bottom">#05FF453A</color>
+    <color name="splash_rim_lit">#99FF453A</color>
+    <color name="splash_rim_dim">#12FF453A</color>
+    <color name="splash_rim_far">#3DFF453A</color>
+    <color name="splash_sheen">#BFFFFFFF</color>
+    <color name="meetube_toast_glass">#A3303034</color>
+    <color name="meetube_toast_rim">#3DFFFFFF</color>
 </resources>

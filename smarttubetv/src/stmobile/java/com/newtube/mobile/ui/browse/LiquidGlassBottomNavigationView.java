@@ -14,6 +14,10 @@ import android.view.MotionEvent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+
+import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.newtube.mobile.ui.common.Glass;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.newtube.mobile.ui.common.Haptics;
@@ -127,13 +131,17 @@ public class LiquidGlassBottomNavigationView extends BottomNavigationView {
     }
 
     private void updateColors() {
-        if (mIsDarkTheme) {
-            // Apple Obsidian Black Palette: Translucent deep obsidian backdrop and surface
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): the dock is the glass tint with a lit
+        // rim; with Liquid glass off it falls back to the plain obsidian surface it had.
+        if (Glass.isLiquid(getContext())) {
+            mDockBodyPaint.setColor(ContextCompat.getColor(getContext(), R.color.meetube_glass_tint));
+            mDockOutlinePaint.setColor(ContextCompat.getColor(getContext(), R.color.meetube_glass_rim));
+            mShadowPaint.setColor(mIsDarkTheme ? Color.argb(80, 0, 0, 0) : Color.argb(25, 0, 0, 0));
+        } else if (mIsDarkTheme) {
             mDockBodyPaint.setColor(Color.argb(235, 20, 20, 25));
             mDockOutlinePaint.setColor(Color.argb(80, 255, 255, 255));
             mShadowPaint.setColor(Color.argb(80, 0, 0, 0));
         } else {
-            // Apple System Light Palette: Translucent frosted white glass surface
             mDockBodyPaint.setColor(Color.argb(238, 255, 255, 255));
             mDockOutlinePaint.setColor(Color.argb(35, 0, 0, 0));
             mShadowPaint.setColor(Color.argb(25, 0, 0, 0));

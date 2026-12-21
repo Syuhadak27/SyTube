@@ -209,6 +209,14 @@ public class MobileMainApplication extends MainApplication {
         // migrations file BEFORE the one-shot migrations below write to it: every version since
         // 2026-07 leaves an entry on its first launch (ThemeMode.isExistingInstall).
         ThemeMode.init(this, ThemeMode.isExistingInstall(this, migrations));
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): Battery Saver lite mode turns the
+        // frosted glass off; SheetGlass tracks the page a sheet activity frosts over, live
+        // over the player.
+        com.newtube.mobile.ui.common.BatterySaver.install(this);
+        com.newtube.mobile.ui.common.SheetGlass.track(this,
+                com.newtube.mobile.ui.dialog.MobileAppDialogActivity.class);
+        com.newtube.mobile.ui.common.SheetGlass.liveOver(
+                com.newtube.mobile.ui.playback.MobilePlaybackActivity.class);
         com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.MainUISettingsPresenter.setPhoneTopRows(
                 (context, presenter) -> {
                     java.util.List<com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem> options =

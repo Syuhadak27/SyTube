@@ -533,4 +533,8 @@
     <string name="mobile_sync_in_progress">Syncing from your account…</string>
     <string name="mobile_sync_error">Couldn\'t sync from your account. Pull to try again.</string>
     <string name="mobile_sync_empty_shelf">Nothing synced here yet.</string>
+    <string name="mobile_battery_saver_ask">Battery Saver is on. Turn off animations and frosted glass while it is?</string>
+    <string name="mobile_battery_saver_ask_action">Turn off</string>
+    <string name="mobile_settings_liquid_glass">Liquid glass</string>
+    <string name="mobile_settings_liquid_glass_summary">Lens, light and grain on the glass bars. Off: a plain frosted blur that is easier on the battery</string>
 </resources>
