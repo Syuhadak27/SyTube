@@ -1,5 +1,13 @@
 # SyTube Changelog
 
+## 1.26.1 — 2026-12-21
+
+### Changed
+
+- Release v1.26.0
+- fix(release): drop bot 1.25.1 changelog sections so manifest matches tag v1.25.0
+- fix(build): drop SAMPLE-only class references (CarMediaService, BrandLabel) breaking javac
+
 ## 1.26.0 — 2026-12-22
 
 ### Changed
