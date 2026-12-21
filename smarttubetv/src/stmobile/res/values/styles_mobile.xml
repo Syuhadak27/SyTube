@@ -764,4 +764,36 @@
     </style>
     <string name="splash_play_path" translatable="false">M96,88 L96,152 Q96,162 104.64,156.96 L159.36,125.04 Q168,120 159.36,114.96 L104.64,83.04 Q96,78 96,88 Z</string>
     <string name="splash_tile_path" translatable="false">M96,64 L144,64 A32,32 0 0,1 176,96 L176,144 A32,32 0 0,1 144,176 L96,176 A32,32 0 0,1 64,144 L64,96 A32,32 0 0,1 96,64 Z</string>
+
+    <!-- SyTube liquid glass: custom/emoji font overlays (from SAMPLE-TEMA). -->
+    <style name="ThemeOverlay.MeeTube.Font.Custom" parent="">
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:useLocalePreferredLineHeightForMinimum" tools:targetApi="35">false</item>
+        <item name="android:fontFamily">meetube-custom</item>
+        <item name="fontFamily">meetube-custom</item>
+        <item name="appFontRegular">meetube-custom</item>
+        <item name="appFontMedium">meetube-custom</item>
+        <item name="appFontBlack">meetube-custom-black</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Font.Custom.Spare">
+        <item name="android:fontFamily">Inter-Thin</item>
+        <item name="fontFamily">Inter-Thin</item>
+        <item name="appFontRegular">Inter-Thin</item>
+        <item name="appFontMedium">Inter-Thin</item>
+        <item name="appFontBlack">NotoSansSC</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Font.Emoji" parent="">
+        <item name="android:fontFamily">meetube-emoji</item>
+        <item name="fontFamily">meetube-emoji</item>
+        <item name="appFontRegular">meetube-emoji</item>
+        <item name="appFontMedium">meetube-emoji-medium</item>
+        <item name="appFontBlack">meetube-emoji-black</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Font.Emoji.Spare">
+        <item name="android:fontFamily">Inter-Thin</item>
+        <item name="fontFamily">Inter-Thin</item>
+        <item name="appFontRegular">Inter-Thin</item>
+        <item name="appFontMedium">NotoSansSC</item>
+        <item name="appFontBlack">NotoSansSC</item>
+    </style>
 </resources>

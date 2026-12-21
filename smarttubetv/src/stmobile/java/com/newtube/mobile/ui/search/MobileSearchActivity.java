@@ -140,6 +140,12 @@ public class MobileSearchActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_search);
+        // SyTube liquid glass: the toolbar frosts over the results source.
+        com.newtube.mobile.ui.common.GlassDrawable.applyPage(
+                findViewById(R.id.mobile_search_toolbar),
+                (com.newtube.mobile.ui.common.GlassSource) findViewById(R.id.mobile_search_source), 0);
+        // SyTube liquid glass: opening Search lights the screen edges (SiriGlow setting).
+        getWindow().getDecorView().post(() -> SiriGlow.play(this));
 
         registerBackHandler(this::handleBack);
 

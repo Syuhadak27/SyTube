@@ -42,7 +42,8 @@
             android:padding="12dp"
             android:src="@drawable/ic_mobile_back_arrow" />
 
-        <EditText
+        <!-- SyTube liquid glass: the query glows while typed (SAMPLE-TEMA GlowEditText). -->
+        <com.newtube.mobile.ui.search.GlowEditText
             android:id="@+id/mobile_search_input"
             android:layout_width="0dp"
             android:layout_height="44dp"
@@ -83,7 +84,9 @@
 
     </LinearLayout>
 
-    <FrameLayout
+    <!-- SyTube liquid glass: the results source the toolbar frosts over. -->
+    <com.newtube.mobile.ui.common.GlassSource
+        android:id="@+id/mobile_search_source"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -128,7 +131,7 @@
             tools:listitem="@layout/item_mobile_search_suggestion"
             tools:visibility="visible" />
 
-    </FrameLayout>
+    </com.newtube.mobile.ui.common.GlassSource>
 
 </LinearLayout>
 

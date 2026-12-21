@@ -141,6 +141,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mobile_category_scroll">
 
+    <!-- SyTube liquid glass: snow/sakura/stars behind the feed (GlassSource draws it to the
+         window, never into the frosted node). -->
+    <com.newtube.mobile.ui.common.HomeEffect
+        android:id="@+id/mobile_home_effect"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
         android:id="@+id/mobile_content_swipe"
         android:layout_width="match_parent"
@@ -238,6 +245,13 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="16dp">
+
+            <!-- SyTube liquid glass: the You page glow behind the account header (RgbGlow). -->
+            <com.newtube.mobile.ui.common.RgbGlow
+                android:id="@+id/mobile_you_glow"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginBottom="-120dp" />
 
             <!-- Account header, official-app style: circular avatar (real account image via
                  Glide when signed in), name + email, chevron. Tap = sign in when signed out,
@@ -499,6 +513,34 @@
             app:itemTextColor="@color/mobile_bottom_nav_item"
             app:labelVisibilityMode="labeled"
             app:paddingBottomSystemWindowInsets="false" />
+
+    </com.newtube.mobile.ui.common.GlassView>
+
+    <!-- SyTube liquid glass (from SAMPLE-TEMA MeeTube): while a scroll hides the bar, it
+         shrinks into this Search bubble in a bottom corner (NavTabs scroll-circles setting). -->
+    <com.newtube.mobile.ui.common.GlassView
+        android:id="@+id/mobile_search_fab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:contentDescription="@string/mobile_search_button"
+        android:elevation="6dp"
+        android:focusable="true"
+        android:visibility="invisible"
+        app:glassCornerRadius="999dp"
+        app:glassTint="@color/meetube_glass_tint"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_mobile_search"
+            android:tint="@color/mobile_color_on_surface" />
 
     </com.newtube.mobile.ui.common.GlassView>
 

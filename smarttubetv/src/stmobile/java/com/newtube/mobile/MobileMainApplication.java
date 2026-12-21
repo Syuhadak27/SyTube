@@ -213,6 +213,7 @@ public class MobileMainApplication extends MainApplication {
         // frosted glass off; SheetGlass tracks the page a sheet activity frosts over, live
         // over the player.
         com.newtube.mobile.ui.common.BatterySaver.install(this);
+        com.newtube.mobile.ui.common.CountStyle.install(this); // SyTube liquid glass (SAMPLE-TEMA): K/M or lakh/crore counts
         com.newtube.mobile.ui.common.SheetGlass.track(this,
                 com.newtube.mobile.ui.dialog.MobileAppDialogActivity.class);
         com.newtube.mobile.ui.common.SheetGlass.liveOver(

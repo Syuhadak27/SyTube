@@ -113,6 +113,13 @@ public class MobileChannelActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_channel);
+        // SyTube liquid glass: the toolbar and tabs frost over the feed source.
+        com.newtube.mobile.ui.common.GlassDrawable.applyPage(
+                findViewById(R.id.mobile_channel_toolbar),
+                (com.newtube.mobile.ui.common.GlassSource) findViewById(R.id.mobile_channel_glass_source), 0);
+        com.newtube.mobile.ui.common.GlassDrawable.applyPage(
+                findViewById(R.id.mobile_channel_tabs),
+                (com.newtube.mobile.ui.common.GlassSource) findViewById(R.id.mobile_channel_glass_source), 0);
 
         registerBackHandler(this::handleBack);
 

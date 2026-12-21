@@ -44,6 +44,16 @@ public class GlassSource extends FrameLayout {
         super(context, attrs);
     }
 
+    /**
+     * SyTube liquid glass (from SAMPLE-TEMA MeeTube issue #471): Home's snow etc., drawn to the
+     * window under the page but never into the node the glass frosts, so a frame of it leaves
+     * the glass's blurred layer as it was.
+     */
+    @Nullable
+    private View mEffect;
+    @Nullable
+    private Canvas mRecording;
+
     /** The background kept for the glass while the source itself shows through ({@link #setSeeThrough}). */
     @Nullable
     private android.graphics.drawable.Drawable mGround;
@@ -70,11 +80,22 @@ public class GlassSource extends FrameLayout {
 
 
     @Override
+    public void onViewAdded(View child) {
+        super.onViewAdded(child);
+        if (child instanceof HomeEffect) mEffect = child;
+    }
+
+    @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
         if (node != null && sampling && !BatterySaver.lite() && canvas.isHardwareAccelerated()) {
+            if (mEffect != null && mEffect.getVisibility() == VISIBLE) {
+                super.drawChild(canvas, mEffect, getDrawingTime());
+            }
             node.setPosition(0, 0, getWidth(), getHeight());
             Canvas recording = node.beginRecording();
+            mRecording = recording;
             super.dispatchDraw(recording);
+            mRecording = null;
             node.endRecording();
             canvas.drawRenderNode(node);
         } else {
@@ -82,4 +103,9 @@ public class GlassSource extends FrameLayout {
         }
     }
 
+
+    @Override
+    protected boolean drawChild(@NonNull Canvas canvas, View child, long drawingTime) {
+        return (child != mEffect || canvas != mRecording) && super.drawChild(canvas, child, drawingTime);
+    }
 }

@@ -82,7 +82,9 @@
 
     </LinearLayout>
 
-    <FrameLayout
+    <!-- SyTube liquid glass: the list source the toolbar frosts over. -->
+    <com.newtube.mobile.ui.common.GlassSource
+        android:id="@+id/mobile_channel_uploads_source"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -120,7 +122,7 @@
             android:indeterminateTint="@color/mobile_color_primary"
             android:indeterminateTintMode="src_in" />
 
-    </FrameLayout>
+    </com.newtube.mobile.ui.common.GlassSource>
 
 </LinearLayout>
 

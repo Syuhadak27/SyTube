@@ -4,4 +4,5 @@
     <item name="mobile_jiggle_animator" type="id" />
     <item name="mobile_sheet_rim" type="id" />
     <item name="mobile_sheet_docked" type="id" />
+    <item name="mobile_nav_style_base" type="id" />
 </resources>

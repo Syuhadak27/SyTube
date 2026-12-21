@@ -1,5 +1,11 @@
 # SyTube — Novedades
 
+## 1.25.0 — 2026-12-22
+
+### Cambios
+
+- Todo lo demás de la interfaz de la muestra MeeTube: estilos de barra de navegación (MeeTube/Glassy/Jelly) con tamaño, espaciado, desenfoque, transparencia y ajustes de la lente, brillo de pestaña, estiramiento y ocultación al desplazar, la burbuja de búsqueda en la que se encoge la barra, cristal esmerilado en las barras de Búsqueda y Canal, discos esmerilados en los botones del reproductor (con sus interruptores), selector de fuentes completo (archivo personalizado y fuente emoji incluidos), selector de color de acento personalizado, elección de icono del lanzador con fondos, efecto de fondo del Inicio (nieve/sakura/estrellas), brillo de la página Tú, brillos de progreso/búsqueda/escritura, línea de visto e iconos de insignia, sonido al actualizar, fuerza de la vibración y conteos K/M frente a lakh/crore.
+
 ## 1.24.1 — 2026-12-21
 
 ### Cambios

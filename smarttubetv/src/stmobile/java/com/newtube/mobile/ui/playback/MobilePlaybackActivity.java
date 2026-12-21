@@ -905,10 +905,13 @@ public class MobilePlaybackActivity extends MobileActivity
         GlassMaterial.applyTouchScaleFeedback(mFullscreenButton);
         // SyTube liquid glass (from SAMPLE-TEMA MeeTube): every control over the video sits on
         // a see-through tinted glass disc (no live source here: the tint alone, as over HDR).
+        com.newtube.mobile.ui.common.GlassSource videoGlass =
+                com.newtube.mobile.ui.common.Glass.isPlayerFrost(this)
+                        ? findViewById(R.id.mobile_player_glass) : null;
         for (View control : new View[] {mBackButton, mPlayPauseButton, mFullscreenButton,
                 mPrevButton, mNextButton, mCastButton, mSubtitlesButton, mMoreButton}) {
             if (control != null) {
-                com.newtube.mobile.ui.common.GlassDrawable.applyButton(control, null, dp(4), true);
+                com.newtube.mobile.ui.common.GlassDrawable.applyButton(control, videoGlass, dp(4), true);
             }
         }
 

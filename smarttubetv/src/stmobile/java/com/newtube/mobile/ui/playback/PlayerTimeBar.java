@@ -126,6 +126,8 @@ public class PlayerTimeBar extends View implements TimeBar {
     private static final long KEY_SCRUB_STOP_MS = 1000;
 
     private final Paint mPlayedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final com.newtube.mobile.ui.common.GlowProgressBar.Head mGlow =
+            new com.newtube.mobile.ui.common.GlowProgressBar.Head();
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix mTailMatrix = new Matrix();
     private final CopyOnWriteArraySet<OnScrubListener> mListeners = new CopyOnWriteArraySet<>();
@@ -493,6 +495,12 @@ public class PlayerTimeBar extends View implements TimeBar {
                     }
                 }
             }
+        }
+
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): the played part's head glows.
+        if (hasDuration && playedX > left && playedX < right) {
+            mGlow.draw(getContext(), canvas, playedX, (top + bottom) / 2f, dp(10), PLAYED_TAIL_COLOR);
+            mGlow.cap(canvas, playedX, (top + bottom) / 2f, track, PLAYED_TAIL_COLOR);
         }
 
         // The dot grows in with the controls and a little more under the finger.

@@ -59,11 +59,20 @@
                  the texture is simply re-parented between this view and the Browse mini card
                  (same technique as the YouTube app). PlayerView still does aspect-ratio,
                  subtitles and the double-tap layer. -->
+            <!-- SyTube liquid glass (from SAMPLE-TEMA MeeTube): the video recorded so frosted
+                 player-button discs can blur it (GlassDrawable, Glass.isPlayerFrost). -->
+            <com.newtube.mobile.ui.common.GlassSource
+                android:id="@+id/mobile_player_glass"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
             <com.github.vkay94.dtpv3.DoubleTapPlayerViewImpl
                 android:id="@+id/mobile_player_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center" />
+
+            </com.newtube.mobile.ui.common.GlassSource>
 
             <com.github.vkay94.dtpv3.youtube.YouTubeOverlay
                 android:id="@+id/mobile_player_yt_overlay"

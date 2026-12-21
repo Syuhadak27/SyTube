@@ -76,6 +76,9 @@ public final class MobileMiniPlayerController {
             publishBounds();
             MiniPlayerBridge.expand(mActivity);
         };
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): tinted glass discs on the mini buttons.
+        com.newtube.mobile.ui.common.GlassDrawable.applyButton(mPlayPause, null, 0, false);
+        com.newtube.mobile.ui.common.GlassDrawable.applyButton(mClose, null, 0, false);
         mBar.setOnClickListener(expand);
         mFrame.setOnClickListener(expand);
 

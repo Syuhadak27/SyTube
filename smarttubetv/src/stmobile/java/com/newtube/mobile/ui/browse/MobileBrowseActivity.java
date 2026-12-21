@@ -76,7 +76,11 @@ import com.newtube.mobile.casting.CastVolumeKeys;
 import com.newtube.mobile.ui.common.AppearancePrefs;
 import com.newtube.mobile.ui.common.Glass;
 import com.newtube.mobile.ui.common.GlassSource;
+import com.newtube.mobile.ui.common.GlassNavBar;
 import com.newtube.mobile.ui.common.GlassView;
+import com.newtube.mobile.ui.common.HomeBar;
+import com.newtube.mobile.ui.common.NavHider;
+import com.newtube.mobile.ui.common.NavStyle;
 import com.newtube.mobile.ui.common.NavLens;
 import com.newtube.mobile.ui.common.YouTubeMode;
 import com.newtube.mobile.ui.common.FeedCache;
@@ -120,7 +124,7 @@ import java.util.List;
 public class MobileBrowseActivity extends MobileActivity
         implements BrowseView, MiniPlayerBridge.MiniHost {
     /** BottomNavigationView item ids must be non-zero; BrowseSection ids start at 0. */
-    private static final int ITEM_ID_OFFSET = 1_000_000;
+    static final int ITEM_ID_OFFSET = 1_000_000;
     private static final int SCROLL_END_THRESHOLD_ITEMS = 6;
     /**
      * NEWTUBE(lazy-home): Home's next section page is requested when the last visible card is this
@@ -134,8 +138,8 @@ public class MobileBrowseActivity extends MobileActivity
      * Menu item id of the synthetic "You" tab (account + extra sections + settings). Far above
      * {@link #ITEM_ID_OFFSET} + any real section id, so it can never collide with one.
      */
-    private static final int YOU_ITEM_ID = 2_000_000;
-    private static final int CREATE_ITEM_ID = 2_000_001;
+    static final int YOU_ITEM_ID = 2_000_000;
+    static final int CREATE_ITEM_ID = 2_000_001;
     private static final int REQUEST_POST_NOTIFICATIONS = 1;
     /** Intent action (download notifications) that lands on the Downloads tab. */
     public static final String ACTION_OPEN_DOWNLOADS = "com.newtube.mobile.OPEN_DOWNLOADS";
@@ -175,7 +179,10 @@ public class MobileBrowseActivity extends MobileActivity
     // SyTube liquid glass: the nav's glass capsule and the page it frosts (GlassSource wrapper).
     private GlassView mNavGlass;
     private View mBlurTarget;
-    private int mPrevNavItemId;
+    // SyTube liquid glass: the bar controller (lens glide/drag/stretch/glow) and scroll hiders.
+    private GlassNavBar mNavBar;
+    private NavHider mNavHider;
+    private NavHider mTopHider;
     // "You" tab panel (account header + grouped section rows + Settings row; replaces the drawer).
     private View mYouPanel;
     private LinearLayout mYouRows;
@@ -358,6 +365,8 @@ public class MobileBrowseActivity extends MobileActivity
         mContentSwipe.setColorSchemeColors(getColorInt(R.color.mobile_color_on_surface));
         mContentSwipe.setProgressBackgroundColorSchemeColor(getColorInt(R.color.mobile_color_surface));
         mContentSwipe.setOnRefreshListener(() -> {
+            // SyTube liquid glass: the pull-to-refresh pop (RefreshFeedback setting).
+            com.newtube.mobile.ui.common.RefreshFeedback.play(mContentSwipe);
             if (mPresenter != null) {
                 mPresenter.refresh(false);
             } else {
@@ -845,8 +854,63 @@ public class MobileBrowseActivity extends MobileActivity
                     mLastNearEndTriggerCount = -1;
                 }
                 maybeTriggerPagination();
+                // SyTube liquid glass: the bars hide on scroll (NavHider; fixed in Settings).
+                if (mNavHider != null) {
+                    mNavHider.onScrolled(recyclerView, dx, dy);
+                }
+                if (mTopHider != null) {
+                    mTopHider.onScrolled(recyclerView, dx, dy);
+                }
+                updateSearchFab();
             }
         });
+    }
+
+    // SyTube liquid glass (from SAMPLE-TEMA MeeTube): while a scroll hides the bar, it shrinks
+    // into the Search bubble (OG mode has none; the corner follows the setting).
+    private void updateSearchFab() {
+        boolean show = mNavHider != null && mNavHider.isHidden()
+                && !YouTubeMode.isOn(this)
+                && NavTabs.scrollCircles(this) != NavTabs.CIRCLES_TAB;
+        setSearchFabShown(show);
+    }
+
+    private void setSearchFabShown(boolean shown) {
+        View fab = findViewById(R.id.mobile_search_fab);
+        if (fab == null) {
+            return;
+        }
+        boolean isShown = fab.getVisibility() == View.VISIBLE;
+        if (shown == isShown && (shown || fab.getVisibility() == View.INVISIBLE)) {
+            return;
+        }
+        if (shown) {
+            fab.setVisibility(View.VISIBLE);
+            fab.setAlpha(0f);
+            fab.setScaleX(0.6f);
+            fab.setScaleY(0.6f);
+            fab.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(180)
+                    .setInterpolator(com.newtube.mobile.ui.common.Motion.EMPHASIZED_DECELERATE).start();
+        } else {
+            fab.animate().alpha(0f).scaleX(0.6f).scaleY(0.6f).setDuration(140)
+                    .setInterpolator(com.newtube.mobile.ui.common.Motion.STANDARD)
+                    .withEndAction(() -> fab.setVisibility(View.INVISIBLE)).start();
+        }
+    }
+
+    private void positionSearchFab() {
+        View fab = findViewById(R.id.mobile_search_fab);
+        if (!(fab.getLayoutParams() instanceof androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)) {
+            return;
+        }
+        androidx.constraintlayout.widget.ConstraintLayout.LayoutParams lp =
+                (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) fab.getLayoutParams();
+        boolean left = NavTabs.searchFabLeft(this);
+        lp.startToStart = left ? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+                : androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET;
+        lp.endToEnd = left ? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET
+                : androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID;
+        fab.setLayoutParams(lp);
     }
 
     /**
@@ -984,66 +1048,92 @@ public class MobileBrowseActivity extends MobileActivity
         startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(this, null));
     }
 
+
+    // SyTube liquid glass: programmatic tab selects must not fire the bar's listener either.
+    private void setNavSuppressed(boolean suppressed) {
+        mSuppressNavCallback = suppressed;
+        if (mNavBar != null) {
+            mNavBar.setSuppressed(suppressed);
+        }
+    }
+
     private void setupBottomNav() {
-        // SyTube liquid glass: the nav capsule frosts the page under it (the grid source).
+        // SyTube liquid glass: the nav capsule frosts the page under it (the grid source), and
+        // GlassNavBar owns the bar: lens glide/drag, stretch, glow (NavBloom) and labels.
         if (mNavGlass != null && mBlurTarget instanceof GlassSource) {
             Glass.blur(mNavGlass, mBlurTarget);
         }
-        mPrevNavItemId = mBottomNav.getSelectedItemId();
-        mBottomNav.setOnItemSelectedListener(item -> {
-            if (!mSuppressNavCallback) {
-                onNavItemChosen(item.getItemId());
-            }
-            return true;
-        });
-        // NEWTUBE(motion): tapping the tab you are on glides a scrolled feed back to the top, like
-        // YouTube; at the top it does what it always did (repaint + refresh the section).
-        mBottomNav.setOnItemReselectedListener(item -> {
-            if (mSuppressNavCallback) {
-                return;
-            }
-            if (item.getItemId() == toMenuItemId(MediaGroup.TYPE_HOME) && mCategoryBar != null && mCategoryBar.getSelectedSectionId() != MediaGroup.TYPE_HOME) {
-                mCategoryBar.selectCategory(MediaGroup.TYPE_HOME);
-                onCategoryChipChosen(MediaGroup.TYPE_HOME);
-                return;
-            }
-            if (item.getItemId() != YOU_ITEM_ID && mContentGrid != null
-                    && mContentGrid.getVisibility() == View.VISIBLE && mContentGrid.canScrollVertically(-1)) {
-                smoothScrollGridToTop();
-            } else {
-                onNavItemChosen(item.getItemId());
-            }
-        });
-    }
-
-    // SyTube liquid glass: the lens glides to the new tab (visual only; the switch itself is
-    // immediate, unlike the sample where it waits for the lens to settle).
-    private void playNavLens(int itemId) {
-        int previous = mPrevNavItemId;
-        mPrevNavItemId = itemId;
-        if (mNavGlass == null || mBottomNav == null || previous == itemId
-                || YouTubeMode.isOn(this) || !NavLens.enabled(this) || !NavLens.supported(this)) {
-            return;
+        // SyTube liquid glass: the Search bubble frosts the same page and opens Search.
+        View searchFab = findViewById(R.id.mobile_search_fab);
+        if (searchFab instanceof GlassView && mBlurTarget instanceof GlassSource) {
+            Glass.blur(searchFab, mBlurTarget);
+        }
+        if (searchFab != null) {
+            searchFab.setOnClickListener(v -> {
+                if (mNavHider != null) {
+                    mNavHider.show();
+                }
+                setSearchFabShown(false);
+                if (mSearchButton != null) {
+                    mSearchButton.performClick();
+                }
+            });
+            positionSearchFab();
         }
         View lens = findViewById(R.id.mobile_nav_lens);
-        View from = mBottomNav.findViewById(previous);
-        View to = mBottomNav.findViewById(itemId);
-        if (lens instanceof NavLens && from != null && to != null && to.getWidth() > 0) {
-            NavLens.jiggle(mNavGlass,
-                    NavLens.centreInBar(to, mNavGlass) > NavLens.centreInBar(from, mNavGlass) ? 1 : -1);
-            ((NavLens) lens).play(mNavGlass, from, to, () -> { });
+        mNavBar = new GlassNavBar(this, mNavGlass, mBottomNav,
+                lens instanceof NavLens ? (NavLens) lens : null,
+                new GlassNavBar.Listener() {
+                    @Override
+                    public void onChosen(int itemId) {
+                        if (!mSuppressNavCallback) {
+                            onNavItemChosen(itemId);
+                            if (mNavHider != null) {
+                                mNavHider.show();
+                            }
+                        }
+                    }
+
+                    @Override
+                    public void onReselected(int itemId) {
+                        // NEWTUBE(motion): tapping the tab you are on glides a scrolled feed back to the top, like
+                        // YouTube; at the top it does what it always did (repaint + refresh the section).
+                        if (mSuppressNavCallback) {
+                            return;
+                        }
+                        if (itemId == toMenuItemId(MediaGroup.TYPE_HOME) && mCategoryBar != null && mCategoryBar.getSelectedSectionId() != MediaGroup.TYPE_HOME) {
+                            mCategoryBar.selectCategory(MediaGroup.TYPE_HOME);
+                            onCategoryChipChosen(MediaGroup.TYPE_HOME);
+                            return;
+                        }
+                        if (itemId != YOU_ITEM_ID && mContentGrid != null
+                                && mContentGrid.getVisibility() == View.VISIBLE && mContentGrid.canScrollVertically(-1)) {
+                            smoothScrollGridToTop();
+                        } else {
+                            onNavItemChosen(itemId);
+                        }
+                    }
+                });
+        mNavHider = new NavHider(mNavGlass);
+        mTopHider = new NavHider(mHeaderContainer, true);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (mNavBar != null && mNavBar.onTouch(event)) {
+            return true;
         }
+        return super.dispatchTouchEvent(event);
     }
 
     private void onNavItemChosen(int itemId) {
-        playNavLens(itemId);
         if (itemId == YOU_ITEM_ID) {
             showYouPanel();
         } else if (itemId == CREATE_ITEM_ID) {
             MobileSnackbar.show(this, R.string.mobile_create_not_supported);
-            mSuppressNavCallback = true;
+            setNavSuppressed(true);
             reassertNavHighlight(mBottomNav.getMenu(), true);
-            mSuppressNavCallback = false;
+            setNavSuppressed(false);
         } else {
             mSectionFromYou = false;
             hideYouPanel();
@@ -1250,6 +1340,8 @@ public class MobileBrowseActivity extends MobileActivity
                     mContentGrid.setPadding(0, 0, 0, navBarTotalHeight + dp(12));
                     mContentGrid.setClipToPadding(false);
                 }
+                // SyTube liquid glass: the picked nav style (size/spacing/blur/lens look) on top.
+                NavStyle.apply(mNavGlass, mBottomNav);
             } else {
                 // DOCKED: full-width flat frosted bar (standard mode, or OG/YouTube mode on).
                 lp.matchConstraintMaxWidth = 0;
@@ -1330,6 +1422,17 @@ public class MobileBrowseActivity extends MobileActivity
             mYouPanel.setBackground(new com.newtube.mobile.ui.common.AccentCard(this,
                     com.newtube.mobile.ui.common.AccentCard.YOU_GLASS));
         }
+        // SyTube liquid glass: the You glow's band follows the scroll, and the bar hides on it too.
+        com.newtube.mobile.ui.common.RgbGlow youGlow = findViewById(R.id.mobile_you_glow);
+        if (mYouPanel != null && youGlow != null) {
+            float youFadeIn = 64 * getResources().getDisplayMetrics().density;
+            mYouPanel.setOnScrollChangeListener((v, x, y, ox, oy) -> {
+                youGlow.setBandCover(Math.min(1f, y / youFadeIn));
+                if (mNavHider != null) {
+                    mNavHider.onScroll(y - oy, y <= 0);
+                }
+            });
+        }
         // Account row: the one always-visible sign-in entry point (the other is the signed-out
         // Subscriptions/Playlists "Sign in" button). AccountsSheet routes: no stored accounts
         // -> device-code sign-in; otherwise the native switch/add/sign-out sheet (also when
@@ -1340,6 +1443,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** Show the You panel over the content area (the panel is opaque; the grid stays put). */
     private void showYouPanel() {
+        syncHomeEffect();
         mYouShowing = true;
         mSectionFromYou = false;
         rebuildYouRows();
@@ -1626,7 +1730,30 @@ public class MobileBrowseActivity extends MobileActivity
      * drawer, or (indirectly) the presenter's boot selection. Drives the standard
      * {@link BrowsePresenter#onSectionFocused} path and keeps both nav surfaces in sync.
      */
+    // SyTube liquid glass (from SAMPLE-TEMA MeeTube issue #471): the background effect runs
+    // behind every feed and the You page, or on Home only when Settings says so; never in Shorts.
+    private void syncHomeEffect() {
+        boolean home = !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME;
+        boolean shown = com.newtube.mobile.ui.common.HomeEffect.homeOnly(this) ? home
+                : mYouShowing || mCurrentSectionId != MediaGroup.TYPE_SHORTS;
+        com.newtube.mobile.ui.common.HomeEffect effect = findViewById(R.id.mobile_home_effect);
+        if (effect != null) {
+            effect.setHome(shown);
+        }
+        boolean throughYou = shown && mYouShowing
+                && com.newtube.mobile.ui.common.HomeEffect.running(this);
+        if (mYouPanel != null) {
+            if (throughYou) {
+                mYouPanel.setBackground(null);
+            } else if (mYouPanel.getBackground() == null) {
+                mYouPanel.setBackground(new com.newtube.mobile.ui.common.AccentCard(this,
+                        com.newtube.mobile.ui.common.AccentCard.YOU_GLASS));
+            }
+        }
+    }
+
     private void onSectionChosen(int sectionId) {
+        syncHomeEffect();
         // Music is its own screen (square-artwork shelves), not the generic video grid.
         if (sectionId == MediaGroup.TYPE_MUSIC) {
             openMusicScreen();
@@ -1667,7 +1794,7 @@ public class MobileBrowseActivity extends MobileActivity
             return;
         }
         boolean isHomeTab = (mBottomNav == null || mBottomNav.getSelectedItemId() == toMenuItemId(MediaGroup.TYPE_HOME) || mBottomNav.getSelectedItemId() <= 0);
-        boolean isCategorySection = (mCurrentSectionId <= 0 || mCurrentSectionId == MediaGroup.TYPE_HOME || mCategoryBar.isCategorySupported(mCurrentSectionId));
+        boolean isCategorySection = com.newtube.mobile.ui.common.HomeBar.chipsShown(this) && (mCurrentSectionId <= 0 || mCurrentSectionId == MediaGroup.TYPE_HOME || mCategoryBar.isCategorySupported(mCurrentSectionId));
         boolean show = isHomeTab && isCategorySection && !mYouShowing && !mSectionFromYou;
         mCategoryBar.setVisibility(show ? View.VISIBLE : View.GONE);
         if (show && mCategoryBar.isCategorySupported(mCurrentSectionId)) {
@@ -1744,9 +1871,9 @@ public class MobileBrowseActivity extends MobileActivity
         int itemId = toMenuItemId(sectionId);
 
         if (mBottomNav.getMenu().findItem(itemId) != null && mBottomNav.getSelectedItemId() != itemId) {
-            mSuppressNavCallback = true;
+            setNavSuppressed(true);
             mBottomNav.setSelectedItemId(itemId);
-            mSuppressNavCallback = false;
+            setNavSuppressed(false);
         }
     }
 
@@ -2042,14 +2169,14 @@ public class MobileBrowseActivity extends MobileActivity
 
         if (newSignature.equals(mNavSignature) && menu.size() == navSections.size() + 1) {
             // Same tabs as on screen: only re-assert the highlight (the section may have moved).
-            mSuppressNavCallback = true;
+            setNavSuppressed(true);
             reassertNavHighlight(menu, false);
-            mSuppressNavCallback = false;
+            setNavSuppressed(false);
             return;
         }
         mNavSignature = newSignature;
 
-        mSuppressNavCallback = true;
+        setNavSuppressed(true);
 
         menu.clear();
 
@@ -2071,7 +2198,7 @@ public class MobileBrowseActivity extends MobileActivity
         // Re-assert the highlight after clear()/add() wiped it, so the current tab stays lit.
         reassertNavHighlight(menu, true);
 
-        mSuppressNavCallback = false;
+        setNavSuppressed(false);
 
         refreshUpdateBadge();
 
@@ -2203,6 +2330,19 @@ public class MobileBrowseActivity extends MobileActivity
                 || mFloatingHeaderApplied != AppearancePrefs.isFloatingHeaderEnabled(this)) {
             applyNavigationMode(true);
         }
+        // SyTube liquid glass: nav style/labels changed in Settings while this screen was away.
+        if (mNavBar != null && AppearancePrefs.isFloatingBottomBarEnabled(this)
+                && !YouTubeMode.isOn(this)) {
+            mNavBar.syncLabels();
+        }
+        if (mNavHider != null) {
+            mNavHider.show();
+        }
+        if (mTopHider != null) {
+            mTopHider.show();
+        }
+        positionSearchFab();
+        setSearchFabShown(false);
 
         if (mPresenter != null) {
             mPresenter.onViewResumed();
@@ -2398,9 +2538,9 @@ public class MobileBrowseActivity extends MobileActivity
 
         if (savedInstanceState.getBoolean(STATE_YOU_SHOWING)) {
             showYouPanel();
-            mSuppressNavCallback = true;
+            setNavSuppressed(true);
             mBottomNav.setSelectedItemId(YOU_ITEM_ID);
-            mSuppressNavCallback = false;
+            setNavSuppressed(false);
         } else {
             // "Opened from You" belongs to the section it was saved with. After a process restore
             // the presenter reselects the boot section (usually Home): with the flag carried over,

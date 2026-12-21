@@ -226,6 +226,10 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
             int progress = video.percentWatched > 0 && video.percentWatched < 1 ? 1 : Math.round(video.percentWatched);
 
             if (progress > 0 && progress <= 100) {
+                if (!com.newtube.mobile.ui.common.WatchedBar.isShown(itemView.getContext())) {
+                    mWatchProgress.setVisibility(View.GONE);
+                    return;
+                }
                 mWatchProgress.setProgress(progress);
                 mWatchProgress.setVisibility(View.VISIBLE);
             } else {

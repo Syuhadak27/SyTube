@@ -1,5 +1,11 @@
 # SyTube Changelog
 
+## 1.25.0 — 2026-12-22
+
+### Added
+
+- Everything else from the MeeTube sample's UI: nav bar styles (MeeTube/Glassy/Jelly) with size, spacing, blur, clear and lens settings, tab glow, bar stretch and hide-on-scroll, the Search bubble the bar shrinks into, frosted glass in the Search and Channel toolbars, frosted player-button discs (with bubbles switches), a full font picker (custom font file and emoji font included), a custom accent colour picker, launcher icon picks with backgrounds, the Home background effect (snow/sakura/stars), the You page glow, progress/search/typing glows, watched-line and badge-icon toggles, the pull-to-refresh sound, haptics strength, and K/M versus lakh/crore counts.
+
 ## 1.24.1 — 2026-12-21
 
 ### Changed
