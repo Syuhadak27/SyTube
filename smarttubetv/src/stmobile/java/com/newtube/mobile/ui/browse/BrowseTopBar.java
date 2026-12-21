@@ -28,12 +28,6 @@ final class BrowseTopBar {
         mTitle = activity.findViewById(R.id.mobile_title_bar);
         mBack = activity.findViewById(R.id.mobile_title_back);
         mIcon = activity.findViewById(R.id.mobile_title_icon);
-        // SyTube liquid glass (from SAMPLE-TEMA MeeTube AppIcon): the title mark follows the
-        // picked launcher icon.
-        if (mIcon instanceof android.widget.ImageView) {
-            ((android.widget.ImageView) mIcon).setImageResource(
-                    com.newtube.mobile.ui.common.AppIcon.mark(activity));
-        }
         mBack.setOnClickListener(v -> onBack.run());
         com.newtube.mobile.ui.common.GlassMaterial.applyTouchScaleFeedback(mBack);
         mTitle.setLetterSpacing(-0.02f);

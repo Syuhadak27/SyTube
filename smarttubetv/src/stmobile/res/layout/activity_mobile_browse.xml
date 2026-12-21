@@ -112,46 +112,41 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- YouTube-style category filter chip bar: horizontal scrolling topic pills (All, Gaming, Music, News, Live, Sports, Trending, etc.) -->
-    <!-- SyTube liquid glass: the category chips as one glass chip track (SAMPLE-TEMA
-         GlassChipTrack, driven by CategoryChipBar). -->
-    <com.newtube.mobile.ui.common.GlassChipTrack
+    <HorizontalScrollView
         android:id="@+id/mobile_category_scroll"
         android:layout_width="0dp"
         android:layout_height="44dp"
-        android:layout_marginHorizontal="8dp"
+        android:background="@color/mobile_color_background"
         android:clipToPadding="false"
         android:overScrollMode="never"
         android:scrollbars="none"
         android:visibility="visible"
         app:layout_constraintTop_toBottomOf="@id/mobile_header_container"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/mobile_category_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
+
+    </HorizontalScrollView>
 
     <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
          gesture when a section shows the error placeholder (the error overlay doesn't
          consume touches, so the pull still reaches this layout). -->
-    <!-- SyTube liquid glass: the page the nav/top glass frosts (SAMPLE-TEMA GlassSource).
-         The glass/nav bars sit OUTSIDE it; a GlassView must not sample its own source. -->
-    <com.newtube.mobile.ui.common.GlassSource
-        android:id="@+id/mobile_blur_target"
+    <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+        android:id="@+id/mobile_content_swipe"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mobile_category_scroll">
-
-    <!-- SyTube liquid glass: snow/sakura/stars behind the feed (GlassSource draws it to the
-         window, never into the frosted node). -->
-    <com.newtube.mobile.ui.common.HomeEffect
-        android:id="@+id/mobile_home_effect"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
-        android:id="@+id/mobile_content_swipe"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/mobile_content_grid"
@@ -163,8 +158,6 @@
             tools:listitem="@layout/item_video_card" />
 
     </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
-
-    </com.newtube.mobile.ui.common.GlassSource>
 
     <include
         layout="@layout/mobile_feed_skeleton"
@@ -245,13 +238,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="16dp">
-
-            <!-- SyTube liquid glass: the You page glow behind the account header (RgbGlow). -->
-            <com.newtube.mobile.ui.common.RgbGlow
-                android:id="@+id/mobile_you_glow"
-                android:layout_width="match_parent"
-                android:layout_height="160dp"
-                android:layout_marginBottom="-120dp" />
 
             <!-- Account header, official-app style: circular avatar (real account image via
                  Glide when signed in), name + email, chevron. Tap = sign in when signed out,
@@ -355,7 +341,7 @@
         app:cardElevation="8dp"
         app:strokeColor="@color/mobile_glass_outline"
         app:strokeWidth="@dimen/mobile_glass_border_width"
-        app:layout_constraintBottom_toTopOf="@id/mobile_nav_glass"
+        app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         tools:visibility="visible">
 
@@ -478,81 +464,21 @@
          absorbed below. Stock M2 wrap_content (56dp row) is the closest the widget allows;
          the view pads itself by the gesture-navigation inset (paddingBottomSystemWindowInsets)
          so the bar paints through to the display edge without squeezing the row. -->
-    <!-- SyTube liquid glass: the bottom nav floats as a blurred glass capsule over the page
-         (SAMPLE-TEMA GlassView + Glass.blur in MobileBrowseActivity); applyNavigationMode docks
-         it flat (margins/corner/tint via the meetubeNav* attrs) in standard/OG mode. -->
-    <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/mobile_nav_glass"
+    <com.newtube.mobile.ui.browse.LiquidGlassBottomNavigationView
+        android:id="@+id/mobile_bottom_nav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="?attr/meetubeNavSideMargin"
-        android:layout_marginBottom="?attr/meetubeNavBottomMargin"
-        android:elevation="6dp"
-        android:padding="6dp"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassLiquid="?attr/meetubeNavLiquid"
-        app:glassTint="?attr/meetubeNavTint"
+        android:background="@android:color/transparent"
+        app:itemIconSize="22dp"
+        app:itemIconTint="@color/mobile_bottom_nav_item"
+        app:itemTextAppearanceActive="@style/MobileBottomNavText"
+        app:itemTextAppearanceActiveBoldEnabled="false"
+        app:itemTextAppearanceInactive="@style/MobileBottomNavText"
+        app:paddingBottomSystemWindowInsets="false"
+        app:itemTextColor="@color/mobile_bottom_nav_item"
+        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_max="?attr/meetubeNavMaxWidth">
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/mobile_bottom_nav"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            app:elevation="0dp"
-            app:itemBackground="?attr/meetubeNavItemBackground"
-            app:itemIconSize="22dp"
-            app:itemIconTint="@color/mobile_bottom_nav_item"
-            app:itemRippleColor="@android:color/transparent"
-            app:itemTextAppearanceActive="@style/MobileFloatingBottomNavText"
-            app:itemTextAppearanceActiveBoldEnabled="false"
-            app:itemTextAppearanceInactive="@style/MobileFloatingBottomNavText"
-            app:itemTextColor="@color/mobile_bottom_nav_item"
-            app:labelVisibilityMode="labeled"
-            app:paddingBottomSystemWindowInsets="false" />
-
-    </com.newtube.mobile.ui.common.GlassView>
-
-    <!-- SyTube liquid glass (from SAMPLE-TEMA MeeTube): while a scroll hides the bar, it
-         shrinks into this Search bubble in a bottom corner (NavTabs scroll-circles setting). -->
-    <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/mobile_search_fab"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="16dp"
-        android:clickable="true"
-        android:contentDescription="@string/mobile_search_button"
-        android:elevation="6dp"
-        android:focusable="true"
-        android:visibility="invisible"
-        app:glassCornerRadius="999dp"
-        app:glassTint="@color/meetube_glass_tint"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_gravity="center"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_mobile_search"
-            android:tint="@color/mobile_color_on_surface" />
-
-    </com.newtube.mobile.ui.common.GlassView>
-
-    <!-- SyTube liquid glass: the lens a tab switch glides across the bar (NavLens.play in
-         onNavItemChosen); sized and placed in code, there only while it moves. -->
-    <com.newtube.mobile.ui.common.NavLens
-        android:id="@+id/mobile_nav_lens"
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        android:elevation="8dp"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

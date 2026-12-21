@@ -584,9 +584,6 @@ final class CommentsPanel implements CommentsAdapter.Listener, CommentsPanelLayo
             bindFeedToList(feed, false);
         }
         mLayout.open();
-        // SyTube liquid glass: the docked comments panel frosts over the watch page (SAMPLE-TEMA).
-        mLayout.getSheet().post(() -> com.newtube.mobile.ui.common.SheetGlass.frostDocked(
-                mLayout.getSheet(), mActivity.getWindow()));
         mLayout.getSheet().post(() -> maybeLoadMore(activePage()));
     }
 

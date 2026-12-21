@@ -1,46 +1,10 @@
 # SyTube — Novedades
 
-## 1.25.1 — 2026-12-21
+## 1.26.0 — 2026-12-22
 
 ### Cambios
 
-- Actualizaciones y mejoras.
-
-
-## 1.25.0 — 2026-12-22
-
-### Cambios
-
-- Todo lo demás de la interfaz de la muestra MeeTube: estilos de barra de navegación (MeeTube/Glassy/Jelly) con tamaño, espaciado, desenfoque, transparencia y ajustes de la lente, brillo de pestaña, estiramiento y ocultación al desplazar, la burbuja de búsqueda en la que se encoge la barra, cristal esmerilado en las barras de Búsqueda y Canal, discos esmerilados en los botones del reproductor (con sus interruptores), selector de fuentes completo (archivo personalizado y fuente emoji incluidos), selector de color de acento personalizado, elección de icono del lanzador con fondos, efecto de fondo del Inicio (nieve/sakura/estrellas), brillo de la página Tú, brillos de progreso/búsqueda/escritura, línea de visto e iconos de insignia, sonido al actualizar, fuerza de la vibración y conteos K/M frente a lakh/crore.
-
-## 1.24.1 — 2026-12-21
-
-### Cambios
-
-- Actualizaciones y mejoras.
-
-## 1.24.0 — 2026-12-22
-
-### Cambios
-
-- Interfaz Liquid glass completa de la muestra MeeTube: la barra inferior es ahora una cápsula de cristal con desenfoque en vivo y una lente que se desliza al cambiar de pestaña (acoplada en modo estándar/OG), los chips de categorías usan la pista de cristal, las hojas del reproductor y el panel de comentarios se esmerilan sobre el vídeo, los controles del reproductor van sobre discos de cristal y las píldoras de mensajes se esmerilan como las del reproductor.
-- Ajustes > Apariencia: estilo de hoja (Glass/AMOLED/Mist), efectos de Ahorro de batería, spinner de carga, paleta de acento, fuente, modo OG (YouTube), estilo de tarjeta y animación de inicio.
-
-### Correcciones
-
-- Las hojas de ajustes del reproductor (calidad, velocidad, audio…) se veían transparentes sobre el vídeo; ahora se esmerilan sobre él y se leen bien.
-
-## 1.23.1 — 2026-12-21
-
-### Cambios
-
-- Actualizaciones y mejoras.
-
-## 1.23.0 — 2026-12-22
-
-### Cambios
-
-- Tema Liquid glass (de la muestra MeeTube): hojas inferiores con glass esmerilado, resaltado de pulsación de cristal, switches cápsula de cristal, cargador de anillo neón, snackbars redondeados y superficies de cristal para tarjetas/pills — además de un ajuste en Ajustes > Apariencia > Liquid glass (respeta el modo ligero de Ahorro de batería).
+- Revertido al código anterior a Liquid glass (árbol de la v1.22.0); se eliminan los ports de Liquid glass de SAMPLE-TEMA.
 
 ## 1.22.0 — 2026-11-17
 

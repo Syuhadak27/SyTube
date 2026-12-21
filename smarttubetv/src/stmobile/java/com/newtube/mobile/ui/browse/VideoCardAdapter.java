@@ -263,16 +263,6 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             }
         }
 
-        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): radio waves before "Mix", a note
-        // before a music video's time (BadgeIcons setting).
-        public static void badgeIcon(android.widget.TextView badge, Video video) {
-            int icon = video == null || video.isLive
-                    || !com.newtube.mobile.ui.common.BadgeIcons.isShown(badge.getContext()) ? 0 : video.isMix() ? R.drawable.ic_badge_mix
-                    : video.belongsToMusic() ? R.drawable.ic_badge_music : 0;
-            badge.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
-            badge.setCompoundDrawablePadding(icon == 0 ? 0 : Math.round(3 * badge.getResources().getDisplayMetrics().density));
-        }
-
         private void bindBadge(Context context, Video video) {
             String badgeText;
             if (video.hasNewContent) {
@@ -285,7 +275,6 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                 badgeText = video.badge;
             }
 
-            badgeIcon(mBadge, video);
             if (badgeText == null || badgeText.isEmpty()) {
                 mBadge.setVisibility(View.GONE);
             } else {
@@ -309,7 +298,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             // Count progress that's very close to zero (e.g. user closed the video immediately).
             int progress = video.percentWatched > 0 && video.percentWatched < 1 ? 1 : Math.round(video.percentWatched);
 
-            if (progress > 0 && progress <= 100 && com.newtube.mobile.ui.common.WatchedBar.isShown(itemView.getContext())) {
+            if (progress > 0 && progress <= 100) {
                 mWatchProgress.setProgress(progress);
                 mWatchProgress.setVisibility(View.VISIBLE);
             } else {

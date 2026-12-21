@@ -172,27 +172,6 @@ final class PlayerPages {
                 context.getString(R.string.mobile_settings_paid_promotion_summary),
                 sponsorBlock::isPaidContentNotificationEnabled, sponsorBlock::setPaidContentNotificationEnabled));
 
-        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): the glass discs under the player's
-        // buttons - see-through tint or a frost of the video, and the bubbles switches.
-        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_player_buttons_look))
-                .option(context.getString(R.string.mobile_settings_player_buttons_see_through),
-                        context.getString(R.string.mobile_settings_player_buttons_see_through_desc),
-                        com.newtube.mobile.ui.common.Glass.BUTTONS_SEE_THROUGH)
-                .option(context.getString(R.string.mobile_settings_player_buttons_frosted),
-                        context.getString(R.string.mobile_settings_player_buttons_frosted_desc),
-                        com.newtube.mobile.ui.common.Glass.BUTTONS_FROSTED)
-                .bind(() -> com.newtube.mobile.ui.common.Glass.playerButtons(context),
-                        style -> com.newtube.mobile.ui.common.Glass.setPlayerButtons(context, style))
-                .needsRestart());
-        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_player_bubbles),
-                context.getString(R.string.mobile_settings_player_buttons_see_through_desc),
-                () -> com.newtube.mobile.ui.common.Glass.playerBubbles(context),
-                on -> com.newtube.mobile.ui.common.Glass.setPlayerBubbles(context, on)));
-        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shorts_bubbles),
-                context.getString(R.string.mobile_settings_player_buttons_see_through_desc),
-                () -> com.newtube.mobile.ui.common.Glass.shortsBubbles(context),
-                on -> com.newtube.mobile.ui.common.Glass.setShortsBubbles(context, on)));
-
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_playback), rows);
     }
 

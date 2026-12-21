@@ -1,53 +1,10 @@
 # SyTube Changelog
 
-## 1.25.1 — 2026-12-21
+## 1.26.0 — 2026-12-22
 
 ### Changed
 
-- fix(release): drop bot 1.25.1 changelog sections so manifest matches tag v1.25.0
-- fix(build): drop SAMPLE-only class references (CarMediaService, BrandLabel) breaking javac
-- fix(build): import NonNull in Haptics for the liquid-glass helpers
-
-
-## 1.25.0 — 2026-12-22
-
-### Added
-
-- Everything else from the MeeTube sample's UI: nav bar styles (MeeTube/Glassy/Jelly) with size, spacing, blur, clear and lens settings, tab glow, bar stretch and hide-on-scroll, the Search bubble the bar shrinks into, frosted glass in the Search and Channel toolbars, frosted player-button discs (with bubbles switches), a full font picker (custom font file and emoji font included), a custom accent colour picker, launcher icon picks with backgrounds, the Home background effect (snow/sakura/stars), the You page glow, progress/search/typing glows, watched-line and badge-icon toggles, the pull-to-refresh sound, haptics strength, and K/M versus lakh/crore counts.
-
-## 1.24.1 — 2026-12-21
-
-### Changed
-
-- Release v1.24.0
-- Release v1.23.0
-- Release v1.22.0
-
-## 1.24.0 — 2026-12-22
-
-### Added
-
-- Full liquid-glass UI from the MeeTube sample: the bottom nav is now a live-blurred glass capsule with a gliding lens on tab switches (docked flat in standard/OG mode), Home category chips ride the glass chip track, player sheets and the comments panel frost over the video, player controls sit on glass discs, and message pills frost like the player's.
-- Settings > Appearance picks: sheet style (Glass/AMOLED/Mist), Battery Saver effects, loading spinner, accent palette, font, OG (YouTube) mode, card style and launch animation.
-
-### Fixed
-
-- Player settings sheets (quality, speed, audio, …) were transparent over the video; they now frost over it and stay readable.
-
-## 1.23.1 — 2026-12-21
-
-### Changed
-
-- Release v1.23.0
-- Release v1.22.0
-- fix(dev): expose retrofit for account For You feed
-- feat(dev): use account FEwhat_to_watch feed for For You
-
-## 1.23.0 — 2026-12-22
-
-### Added
-
-- Liquid glass theme (from the MeeTube sample): frosted glass bottom sheets, glass press highlights, capsule glass switches, neon-ring loader, rounded snackbars, and glass surfaces for cards/pills — plus a Settings > Appearance > Liquid glass toggle (respects Battery Saver lite mode).
+- Reverted to the pre-liquid-glass codebase (v1.22.0 tree); the SAMPLE-TEMA liquid glass ports are removed.
 
 ## 1.22.0 — 2026-11-17
 

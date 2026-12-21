@@ -1,25 +1,33 @@
 package com.newtube.mobile.ui.browse;
 
 import android.app.Activity;
+import android.graphics.Typeface;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.newtube.mobile.ui.common.GlassChipTrack;
-import com.newtube.mobile.ui.common.GlassSource;
+import com.newtube.mobile.ui.common.Haptics;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * YouTube-style Category Filter Chip Bar for the Home screen header.
  *
- * <p>SyTube liquid glass (from SAMPLE-TEMA MeeTube): the chips are the sample's
- * {@link GlassChipTrack} — one frosted glass segment over the page (or separate pills, per
- * Glass.chipStyle) — driven by this fixed category list. Tapping a pill triggers section
- * navigation through {@code BrowsePresenter} and glides the pill into focus.</p>
+ * <p>Presents a horizontal, single-row scrolling strip of rounded pills:
+ * All (Home), Gaming, Music, News, Live, Sports, Trending, Kids, Channels.
+ * Tapping a pill triggers section navigation through {@link com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter}
+ * and smoothly scrolls the chip into focus.</p>
  */
 public class CategoryChipBar {
 
@@ -37,8 +45,11 @@ public class CategoryChipBar {
         }
     }
 
+    private final Activity mActivity;
     private final Listener mListener;
-    private final GlassChipTrack mTrack;
+    private final HorizontalScrollView mScrollView;
+    private final LinearLayout mChipsContainer;
+    private final Map<Integer, TextView> mChipViews = new LinkedHashMap<>();
     private int mSelectedSectionId = MediaGroup.TYPE_HOME;
 
     private static final List<CategoryItem> CATEGORIES = new ArrayList<>();
@@ -55,49 +66,53 @@ public class CategoryChipBar {
     }
 
     public CategoryChipBar(@NonNull Activity activity, @NonNull Listener listener) {
+        mActivity = activity;
         mListener = listener;
-        mTrack = activity.findViewById(R.id.mobile_category_scroll);
-        if (mTrack == null) {
-            return;
-        }
-        List<CharSequence> labels = new ArrayList<>();
-        for (CategoryItem item : CATEGORIES) {
-            labels.add(activity.getString(item.titleResId));
-        }
-        mTrack.setChips(labels);
-        View blurTarget = activity.findViewById(R.id.mobile_blur_target);
-        if (blurTarget instanceof GlassSource) {
-            mTrack.setGlassSource((GlassSource) blurTarget);
-        }
-        mTrack.setOnPicked(index -> {
-            if (index < 0 || index >= CATEGORIES.size()) {
-                return;
-            }
-            int sectionId = CATEGORIES.get(index).sectionId;
-            if (mSelectedSectionId != sectionId) {
-                mSelectedSectionId = sectionId;
-                mListener.onCategorySelected(sectionId);
-            }
-        });
-        mTrack.setSelected(indexOf(MediaGroup.TYPE_HOME));
+        mScrollView = activity.findViewById(R.id.mobile_category_scroll);
+        mChipsContainer = activity.findViewById(R.id.mobile_category_chips);
+
+        initChips();
     }
 
-    private static int indexOf(int sectionId) {
-        for (int i = 0; i < CATEGORIES.size(); i++) {
-            if (CATEGORIES.get(i).sectionId == sectionId) {
-                return i;
-            }
+    private void initChips() {
+        if (mChipsContainer == null) {
+            return;
         }
-        return -1;
+        mChipsContainer.removeAllViews();
+        mChipViews.clear();
+        LayoutInflater inflater = LayoutInflater.from(mActivity);
+
+        for (CategoryItem item : CATEGORIES) {
+            TextView chip = (TextView) inflater.inflate(R.layout.item_mobile_category_chip, mChipsContainer, false);
+            chip.setText(item.titleResId);
+            chip.setOnClickListener(v -> {
+                Haptics.click(v);
+                if (mSelectedSectionId != item.sectionId) {
+                    selectCategory(item.sectionId);
+                    mListener.onCategorySelected(item.sectionId);
+                }
+            });
+            mChipsContainer.addView(chip);
+            mChipViews.put(item.sectionId, chip);
+        }
+
+        updateChipStyles();
     }
 
     public void selectCategory(int sectionId) {
-        int index = indexOf(sectionId);
-        if (index < 0 || mTrack == null) {
+        if (!mChipViews.containsKey(sectionId)) {
             return;
         }
         mSelectedSectionId = sectionId;
-        mTrack.setSelected(index);
+        updateChipStyles();
+
+        TextView selectedChip = mChipViews.get(sectionId);
+        if (selectedChip != null && mScrollView != null) {
+            mScrollView.post(() -> {
+                int targetX = selectedChip.getLeft() - dp(16);
+                mScrollView.smoothScrollTo(Math.max(0, targetX), 0);
+            });
+        }
     }
 
     public int getSelectedSectionId() {
@@ -105,16 +120,34 @@ public class CategoryChipBar {
     }
 
     public boolean isCategorySupported(int sectionId) {
-        return indexOf(sectionId) >= 0;
+        return mChipViews.containsKey(sectionId);
     }
 
     public void setVisibility(int visibility) {
-        if (mTrack != null) {
-            mTrack.setVisibility(visibility);
+        if (mScrollView != null) {
+            mScrollView.setVisibility(visibility);
         }
     }
 
     public int getVisibility() {
-        return mTrack != null ? mTrack.getVisibility() : View.GONE;
+        return mScrollView != null ? mScrollView.getVisibility() : View.GONE;
+    }
+
+    private void updateChipStyles() {
+        int colorActiveText = ContextCompat.getColor(mActivity, R.color.mobile_color_on_inverse_surface);
+        int colorInactiveText = ContextCompat.getColor(mActivity, R.color.mobile_color_on_surface);
+
+        for (Map.Entry<Integer, TextView> entry : mChipViews.entrySet()) {
+            boolean isSelected = entry.getKey() == mSelectedSectionId;
+            TextView chip = entry.getValue();
+
+            chip.setBackgroundResource(isSelected ? R.drawable.bg_category_chip_active : R.drawable.bg_category_chip_inactive);
+            chip.setTextColor(isSelected ? colorActiveText : colorInactiveText);
+            chip.setTypeface(null, isSelected ? Typeface.BOLD : Typeface.NORMAL);
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, mActivity.getResources().getDisplayMetrics()));
     }
 }

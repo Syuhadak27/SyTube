@@ -34,7 +34,7 @@
         android:id="@+id/mobile_dialog_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/bg_glass_sheet"
+        android:background="@drawable/bg_mobile_sheet"
         android:orientation="vertical">
 
         <View

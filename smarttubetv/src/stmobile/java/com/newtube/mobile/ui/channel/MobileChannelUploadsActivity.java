@@ -103,10 +103,6 @@ public class MobileChannelUploadsActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_channel_uploads);
-        // SyTube liquid glass: the toolbar frosts over the list source.
-        com.newtube.mobile.ui.common.GlassDrawable.applyPage(
-                findViewById(R.id.mobile_channel_uploads_toolbar),
-                (com.newtube.mobile.ui.common.GlassSource) findViewById(R.id.mobile_channel_uploads_source), 0);
 
         registerBackHandler(this::handleBack);
 

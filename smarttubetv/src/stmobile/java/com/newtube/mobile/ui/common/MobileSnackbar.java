@@ -259,12 +259,6 @@ public final class MobileSnackbar {
             snackbar.setAnchorView(nav);
         }
         snackbar.show();
-        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): the message pill frosts over the page
-        // on the toast glass tint, like the player's pills.
-        View bar = snackbar.getView();
-        bar.post(() -> SheetGlass.frost(bar, activity.getWindow(),
-                64 * activity.getResources().getDisplayMetrics().density,
-                androidx.core.content.ContextCompat.getColor(activity, R.color.meetube_toast_glass)));
     }
 
     private static final class Pending {
