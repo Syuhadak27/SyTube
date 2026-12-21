@@ -246,7 +246,9 @@ public final class AppIcon {
     }
 
     private static ComponentName car(Context context, int icon) {
-        String service = com.newtube.mobile.car.CarMediaService.class.getName();
+        // SyTube: no Android Auto service (the sample's car aliases do not exist here); the
+        // literal name keeps the component toggles harmless no-ops.
+        String service = "com.newtube.mobile.car.CarMediaService";
         return new ComponentName(context.getPackageName(), icon == 0 ? service : service + "$" + ICONS[icon]);
     }
 
