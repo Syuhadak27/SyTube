@@ -1,5 +1,13 @@
 # SyTube Changelog
 
+## 1.25.1 — 2026-12-21
+
+### Changed
+
+- Release v1.25.0
+- Release v1.24.0
+- Release v1.23.0
+
 ## 1.25.0 — 2026-12-22
 
 ### Added
