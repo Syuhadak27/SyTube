@@ -1,5 +1,14 @@
 # SyTube Changelog
 
+## 1.23.1 — 2026-12-21
+
+### Changed
+
+- Release v1.23.0
+- Release v1.22.0
+- fix(dev): expose retrofit for account For You feed
+- feat(dev): use account FEwhat_to_watch feed for For You
+
 ## 1.23.0 — 2026-12-22
 
 ### Added
