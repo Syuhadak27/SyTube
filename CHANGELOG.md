@@ -1,5 +1,13 @@
 # SyTube Changelog
 
+## 1.25.1 — 2026-12-21
+
+### Changed
+
+- fix(release): drop bot 1.25.1 changelog sections so manifest matches tag v1.25.0
+- fix(build): drop SAMPLE-only class references (CarMediaService, BrandLabel) breaking javac
+- fix(build): import NonNull in Haptics for the liquid-glass helpers
+
 
 ## 1.25.0 — 2026-12-22
 
