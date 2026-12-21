@@ -1,5 +1,16 @@
 # SyTube Changelog
 
+## 1.24.0 — 2026-12-22
+
+### Added
+
+- Full liquid-glass UI from the MeeTube sample: the bottom nav is now a live-blurred glass capsule with a gliding lens on tab switches (docked flat in standard/OG mode), Home category chips ride the glass chip track, player sheets and the comments panel frost over the video, player controls sit on glass discs, and message pills frost like the player's.
+- Settings > Appearance picks: sheet style (Glass/AMOLED/Mist), Battery Saver effects, loading spinner, accent palette, font, OG (YouTube) mode, card style and launch animation.
+
+### Fixed
+
+- Player settings sheets (quality, speed, audio, …) were transparent over the video; they now frost over it and stay readable.
+
 ## 1.23.1 — 2026-12-21
 
 ### Changed

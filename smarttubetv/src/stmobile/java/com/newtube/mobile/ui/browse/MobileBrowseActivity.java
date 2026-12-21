@@ -74,6 +74,11 @@ import com.newtube.mobile.casting.CastSessionManager;
 import com.newtube.mobile.casting.CastTarget;
 import com.newtube.mobile.casting.CastVolumeKeys;
 import com.newtube.mobile.ui.common.AppearancePrefs;
+import com.newtube.mobile.ui.common.Glass;
+import com.newtube.mobile.ui.common.GlassSource;
+import com.newtube.mobile.ui.common.GlassView;
+import com.newtube.mobile.ui.common.NavLens;
+import com.newtube.mobile.ui.common.YouTubeMode;
 import com.newtube.mobile.ui.common.FeedCache;
 import com.newtube.mobile.ui.common.FeedSwapWarmup;
 import com.newtube.mobile.ui.common.FrameGate;
@@ -167,6 +172,10 @@ public class MobileBrowseActivity extends MobileActivity
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
     private BottomNavigationView mBottomNav;
+    // SyTube liquid glass: the nav's glass capsule and the page it frosts (GlassSource wrapper).
+    private GlassView mNavGlass;
+    private View mBlurTarget;
+    private int mPrevNavItemId;
     // "You" tab panel (account header + grouped section rows + Settings row; replaces the drawer).
     private View mYouPanel;
     private LinearLayout mYouRows;
@@ -261,6 +270,8 @@ public class MobileBrowseActivity extends MobileActivity
         // mini card; ordinary navigation still uses BrowseWindowAnimation's quick fade.
 
         setContentView(R.layout.activity_mobile_browse);
+        // SyTube liquid glass: the launch animation over Home's first frame (once per process).
+        com.newtube.mobile.ui.common.LaunchSplash.play(this);
 
         registerBackHandler(this::handleBack);
 
@@ -310,6 +321,8 @@ public class MobileBrowseActivity extends MobileActivity
         mFeedSkeleton = findViewById(R.id.mobile_feed_skeleton);
         setupSwipeRefresh();
         mBottomNav = findViewById(R.id.mobile_bottom_nav);
+        mNavGlass = findViewById(R.id.mobile_nav_glass);
+        mBlurTarget = findViewById(R.id.mobile_blur_target);
         mYouPanel = findViewById(R.id.mobile_you_panel);
         mYouRows = findViewById(R.id.mobile_you_rows);
         mYouAccountText = findViewById(R.id.mobile_you_account_text);
@@ -972,6 +985,11 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private void setupBottomNav() {
+        // SyTube liquid glass: the nav capsule frosts the page under it (the grid source).
+        if (mNavGlass != null && mBlurTarget instanceof GlassSource) {
+            Glass.blur(mNavGlass, mBlurTarget);
+        }
+        mPrevNavItemId = mBottomNav.getSelectedItemId();
         mBottomNav.setOnItemSelectedListener(item -> {
             if (!mSuppressNavCallback) {
                 onNavItemChosen(item.getItemId());
@@ -998,7 +1016,27 @@ public class MobileBrowseActivity extends MobileActivity
         });
     }
 
+    // SyTube liquid glass: the lens glides to the new tab (visual only; the switch itself is
+    // immediate, unlike the sample where it waits for the lens to settle).
+    private void playNavLens(int itemId) {
+        int previous = mPrevNavItemId;
+        mPrevNavItemId = itemId;
+        if (mNavGlass == null || mBottomNav == null || previous == itemId
+                || YouTubeMode.isOn(this) || !NavLens.enabled(this) || !NavLens.supported(this)) {
+            return;
+        }
+        View lens = findViewById(R.id.mobile_nav_lens);
+        View from = mBottomNav.findViewById(previous);
+        View to = mBottomNav.findViewById(itemId);
+        if (lens instanceof NavLens && from != null && to != null && to.getWidth() > 0) {
+            NavLens.jiggle(mNavGlass,
+                    NavLens.centreInBar(to, mNavGlass) > NavLens.centreInBar(from, mNavGlass) ? 1 : -1);
+            ((NavLens) lens).play(mNavGlass, from, to, () -> { });
+        }
+    }
+
     private void onNavItemChosen(int itemId) {
+        playNavLens(itemId);
         if (itemId == YOU_ITEM_ID) {
             showYouPanel();
         } else if (itemId == CREATE_ITEM_ID) {
@@ -1082,10 +1120,10 @@ public class MobileBrowseActivity extends MobileActivity
                     catLp.topMargin = dp(6);
                     mCategoryScroll.setLayoutParams(catLp);
                 }
-                if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                if (mBlurTarget != null) {
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mBlurTarget.getLayoutParams();
                     swipeLp.topMargin = dp(4);
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mBlurTarget.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
@@ -1113,10 +1151,10 @@ public class MobileBrowseActivity extends MobileActivity
                     catLp.topMargin = 0;
                     mCategoryScroll.setLayoutParams(catLp);
                 }
-                if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                if (mBlurTarget != null) {
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mBlurTarget.getLayoutParams();
                     swipeLp.topMargin = 0;
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mBlurTarget.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
@@ -1127,46 +1165,38 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         // 2. FLOATING / STANDARD BOTTOM NAVIGATION
-        if (mBottomNav != null) {
-            ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) mBottomNav.getLayoutParams();
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): the nav is a GlassView capsule that
+        // frosts the page (Glass.blur in setupBottomNav); floating = capsule with margins and
+        // the lit tab, docked = flat full-width bar (standard mode, or OG/YouTube mode).
+        if (mBottomNav != null && mNavGlass != null) {
+            boolean youtubeMode = YouTubeMode.isOn(this);
+            boolean floating = floatingBottomNav && !youtubeMode;
+            ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) mNavGlass.getLayoutParams();
+            lp.width = 0;
+            lp.height = ConstraintLayout.LayoutParams.WRAP_CONTENT;
+            lp.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
+            lp.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
+            lp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
 
-            if (floatingBottomNav) {
-                // FLOATING MODE: Horizontally centered liquid glass capsule
-                if (mBottomNav instanceof LiquidGlassBottomNavigationView) {
-                    ((LiquidGlassBottomNavigationView) mBottomNav).setFloatingEnabled(true);
-                }
-                int bottomInset = 0;
-                WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(mBottomNav);
-                if (rootInsets != null) {
-                    Insets insets = rootInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-                    bottomInset = insets.bottom;
-                }
-                int extraBottom = (bottomInset > 0) ? dp(6) : dp(12);
-                int bottomMargin = bottomInset + extraBottom;
-                int sideMargin = dp(12);
-
-                lp.width = 0;
-                lp.height = dp(60);
-                lp.matchConstraintMaxWidth = dp(460);
-                lp.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
-                lp.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
-                lp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
-                lp.setMargins(sideMargin, 0, sideMargin, bottomMargin);
-                mBottomNav.setLayoutParams(lp);
-
-                mBottomNav.setBackground(null);
-                mBottomNav.setBackgroundColor(Color.TRANSPARENT);
-                mBottomNav.setItemBackground(null);
+            if (floating) {
+                lp.matchConstraintMaxWidth = dp(480);
+                lp.setMargins(dp(16), 0, dp(16), lp.bottomMargin);
+                mNavGlass.setElevation(dp(6));
+                mNavGlass.setShape(dp(34), true);
+                mNavGlass.setTint(ContextCompat.getColor(this, R.color.meetube_glass_tint));
+                mNavGlass.setRim(true);
+                mBottomNav.setItemBackgroundResource(R.drawable.bg_nav_item);
                 mBottomNav.setItemRippleColor(ColorStateList.valueOf(Color.TRANSPARENT));
-                mBottomNav.setElevation(dp(8));
+                mBottomNav.setElevation(0);
                 mBottomNav.setItemIconSize(dp(22));
                 mBottomNav.setItemTextAppearanceActive(R.style.MobileFloatingBottomNavText);
                 mBottomNav.setItemTextAppearanceInactive(R.style.MobileFloatingBottomNavText);
-                mBottomNav.setItemIconTintList(ContextCompat.getColorStateList(this, R.color.mobile_floating_nav_item));
-                mBottomNav.setItemTextColor(ContextCompat.getColorStateList(this, R.color.mobile_floating_nav_item));
+                mBottomNav.setItemIconTintList(ContextCompat.getColorStateList(this, R.color.mobile_bottom_nav_item));
+                mBottomNav.setItemTextColor(ContextCompat.getColorStateList(this, R.color.mobile_bottom_nav_item));
                 mBottomNav.setPadding(dp(4), 0, dp(4), 0);
+                ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, null);
 
-                ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, windowInsets) -> {
+                ViewCompat.setOnApplyWindowInsetsListener(mNavGlass, (v, windowInsets) -> {
                     Insets sysInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
                     int extra = (sysInsets.bottom > 0) ? dp(6) : dp(12);
                     int targetBottomMargin = sysInsets.bottom + extra;
@@ -1175,7 +1205,6 @@ public class MobileBrowseActivity extends MobileActivity
                         navLp.bottomMargin = targetBottomMargin;
                         v.setLayoutParams(navLp);
                     }
-                    v.setPadding(dp(4), 0, dp(4), 0);
                     if (mContentGrid != null) {
                         int navBarTotalHeight = dp(60) + targetBottomMargin;
                         mContentGrid.setPadding(0, 0, 0, navBarTotalHeight + dp(12));
@@ -1187,68 +1216,74 @@ public class MobileBrowseActivity extends MobileActivity
                     return windowInsets;
                 });
 
-                if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                if (mBlurTarget != null) {
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mBlurTarget.getLayoutParams();
                     swipeLp.bottomToTop = ConstraintLayout.LayoutParams.UNSET;
                     swipeLp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mBlurTarget.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
                     youLp.bottomToTop = ConstraintLayout.LayoutParams.UNSET;
                     youLp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
                     mYouPanel.setLayoutParams(youLp);
-                    int navBarTotalHeight = dp(60) + bottomMargin;
+                    int bottomInset = 0;
+                    WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(mBottomNav);
+                    if (rootInsets != null) {
+                        bottomInset = rootInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                                | WindowInsetsCompat.Type.displayCutout()).bottom;
+                    }
+                    int navBarTotalHeight = dp(60) + bottomInset + ((bottomInset > 0) ? dp(6) : dp(12));
                     mYouPanel.setPadding(0, 0, 0, navBarTotalHeight + dp(12));
                     if (mYouPanel instanceof ViewGroup) {
                         ((ViewGroup) mYouPanel).setClipToPadding(false);
                     }
                 }
                 if (mContentGrid != null) {
-                    int navBarTotalHeight = dp(60) + bottomMargin;
+                    int bottomInset = 0;
+                    WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(mBottomNav);
+                    if (rootInsets != null) {
+                        bottomInset = rootInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                                | WindowInsetsCompat.Type.displayCutout()).bottom;
+                    }
+                    int navBarTotalHeight = dp(60) + bottomInset + ((bottomInset > 0) ? dp(6) : dp(12));
                     mContentGrid.setPadding(0, 0, 0, navBarTotalHeight + dp(12));
                     mContentGrid.setClipToPadding(false);
                 }
             } else {
-                // STANDARD MODE: Full-width conventional bottom bar
-                if (mBottomNav instanceof LiquidGlassBottomNavigationView) {
-                    ((LiquidGlassBottomNavigationView) mBottomNav).setFloatingEnabled(false);
-                }
-                lp.width = 0;
-                lp.height = ConstraintLayout.LayoutParams.WRAP_CONTENT;
+                // DOCKED: full-width flat frosted bar (standard mode, or OG/YouTube mode on).
                 lp.matchConstraintMaxWidth = 0;
-                lp.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
-                lp.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
-                lp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
                 lp.setMargins(0, 0, 0, 0);
-                mBottomNav.setLayoutParams(lp);
-
-                mBottomNav.setBackgroundResource(R.color.mobile_color_background);
+                mNavGlass.setElevation(0);
+                mNavGlass.setShape(0f, false);
+                mNavGlass.setTint(ContextCompat.getColor(this,
+                        youtubeMode ? R.color.meetube_youtube_nav_tint : R.color.meetube_bar_tint));
+                mNavGlass.setRim(false);
+                ViewCompat.setOnApplyWindowInsetsListener(mNavGlass, null);
                 mBottomNav.setItemBackground(null);
+                mBottomNav.setItemRippleColor(ColorStateList.valueOf(Color.TRANSPARENT));
                 mBottomNav.setElevation(0);
                 mBottomNav.setItemTextAppearanceActive(R.style.MobileBottomNavText);
                 mBottomNav.setItemTextAppearanceInactive(R.style.MobileBottomNavText);
                 mBottomNav.setItemIconTintList(ContextCompat.getColorStateList(this, R.color.mobile_bottom_nav_item));
                 mBottomNav.setItemTextColor(ContextCompat.getColorStateList(this, R.color.mobile_bottom_nav_item));
 
+                // The docked glass runs under the gesture area; the tabs pad above it.
                 ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, windowInsets) -> {
                     Insets sysInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
                     v.setPadding(0, 0, 0, sysInsets.bottom);
-                    if (mYouPanel != null) {
-                        mYouPanel.setPadding(0, 0, 0, 0);
-                    }
                     return windowInsets;
                 });
 
-                if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
-                    swipeLp.bottomToTop = R.id.mobile_bottom_nav;
+                if (mBlurTarget != null) {
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mBlurTarget.getLayoutParams();
+                    swipeLp.bottomToTop = R.id.mobile_nav_glass;
                     swipeLp.bottomToBottom = ConstraintLayout.LayoutParams.UNSET;
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mBlurTarget.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
-                    youLp.bottomToTop = R.id.mobile_bottom_nav;
+                    youLp.bottomToTop = R.id.mobile_nav_glass;
                     youLp.bottomToBottom = ConstraintLayout.LayoutParams.UNSET;
                     mYouPanel.setLayoutParams(youLp);
                     mYouPanel.setPadding(0, 0, 0, 0);
@@ -1258,6 +1293,8 @@ public class MobileBrowseActivity extends MobileActivity
                     mContentGrid.setPadding(0, 0, 0, cardSpacing);
                 }
             }
+            mNavGlass.setLayoutParams(lp);
+            ViewCompat.requestApplyInsets(mNavGlass);
         }
     }
 
@@ -1288,6 +1325,11 @@ public class MobileBrowseActivity extends MobileActivity
     // ---------------------------------------------------------------------------------
 
     private void setupYouPanel() {
+        // SyTube liquid glass: the You panel rides on the sample's glass card (AccentCard).
+        if (mYouPanel != null) {
+            mYouPanel.setBackground(new com.newtube.mobile.ui.common.AccentCard(this,
+                    com.newtube.mobile.ui.common.AccentCard.YOU_GLASS));
+        }
         // Account row: the one always-visible sign-in entry point (the other is the signed-out
         // Subscriptions/Playlists "Sign in" button). AccountsSheet routes: no stored accounts
         // -> device-code sign-in; otherwise the native switch/add/sign-out sheet (also when

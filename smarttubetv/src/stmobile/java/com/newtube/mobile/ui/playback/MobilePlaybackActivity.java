@@ -903,6 +903,14 @@ public class MobilePlaybackActivity extends MobileActivity
         GlassMaterial.applyTouchScaleFeedback(mPlayPauseButton);
         GlassMaterial.applyTouchScaleFeedback(mBackButton);
         GlassMaterial.applyTouchScaleFeedback(mFullscreenButton);
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): every control over the video sits on
+        // a see-through tinted glass disc (no live source here: the tint alone, as over HDR).
+        for (View control : new View[] {mBackButton, mPlayPauseButton, mFullscreenButton,
+                mPrevButton, mNextButton, mCastButton, mSubtitlesButton, mMoreButton}) {
+            if (control != null) {
+                com.newtube.mobile.ui.common.GlassDrawable.applyButton(control, null, dp(4), true);
+            }
+        }
 
         // Manual previous/next skip (auto-advance already handled by the controllers).
         if (mPrevButton != null) {
@@ -3950,8 +3958,12 @@ public class MobilePlaybackActivity extends MobileActivity
         dialog.setOnShowListener(d -> {
             View sheetView = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (sheetView != null) {
-                // Eliminate duplicate rounded container: outer sheet is transparent, content is the single 24dp sheet
-                sheetView.setBackground(null);
+                // SyTube liquid glass: the sheet rides on frosted glass over the video — the
+                // frame keeps the theme's glass tint and SheetGlass blurs a copy of the page
+                // behind the content (the content's own bg_mobile_sheet is the same tint, so
+                // the rows stay readable over bright video). Not nulled any more: with the
+                // frame transparent the rows sat directly on the moving picture.
+                sheetView.post(() -> com.newtube.mobile.ui.common.SheetGlass.frost(dialog, true));
                 BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(sheetView);
                 behavior.setSkipCollapsed(true);
                 behavior.setState(BottomSheetBehavior.STATE_EXPANDED);

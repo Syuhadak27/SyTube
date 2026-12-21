@@ -1,5 +1,16 @@
 # SyTube — Novedades
 
+## 1.24.0 — 2026-12-22
+
+### Cambios
+
+- Interfaz Liquid glass completa de la muestra MeeTube: la barra inferior es ahora una cápsula de cristal con desenfoque en vivo y una lente que se desliza al cambiar de pestaña (acoplada en modo estándar/OG), los chips de categorías usan la pista de cristal, las hojas del reproductor y el panel de comentarios se esmerilan sobre el vídeo, los controles del reproductor van sobre discos de cristal y las píldoras de mensajes se esmerilan como las del reproductor.
+- Ajustes > Apariencia: estilo de hoja (Glass/AMOLED/Mist), efectos de Ahorro de batería, spinner de carga, paleta de acento, fuente, modo OG (YouTube), estilo de tarjeta y animación de inicio.
+
+### Correcciones
+
+- Las hojas de ajustes del reproductor (calidad, velocidad, audio…) se veían transparentes sobre el vídeo; ahora se esmerilan sobre él y se leen bien.
+
 ## 1.23.1 — 2026-12-21
 
 ### Cambios

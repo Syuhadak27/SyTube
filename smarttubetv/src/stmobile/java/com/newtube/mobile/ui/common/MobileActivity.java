@@ -49,6 +49,25 @@ public abstract class MobileActivity extends MotherActivity {
      */
     private int mThemedNight;
 
+    // SyTube liquid glass (from SAMPLE-TEMA MeeTube): the picked loader/accent/font/card style
+    // this screen's theme was given; a change while open rebuilds it on resume (onResume).
+    private String mLoader;
+    private int mAccent = -1;
+    private String mFont;
+    private boolean mYoutubeMode;
+    private int mCardStyle = -1;
+
+    @Override
+    protected void onApplyThemeResource(android.content.res.Resources.Theme theme, int resid, boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+        mLoader = Loader.current(this);
+        mAccent = Accent.key(this);
+        mFont = AppFont.current(this);
+        mYoutubeMode = YouTubeMode.isOn(this);
+        mCardStyle = AccentCard.style(this);
+        Loader.applyTo(this, theme);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -281,6 +300,15 @@ public abstract class MobileActivity extends MotherActivity {
         // theme changed.
         mResumed = true;
         checkTheme();
+        // SyTube liquid glass: Settings picked another loader/accent/font/card style while this
+        // screen was open. Not the player: it keeps playing; its look changes on next open.
+        if (mLoader != null && (!mLoader.equals(Loader.current(this)) || mAccent != Accent.key(this)
+                || !mFont.equals(AppFont.current(this)) || mYoutubeMode != YouTubeMode.isOn(this)
+                || mCardStyle != AccentCard.style(this)) && !mRecreating
+                && !(this instanceof com.newtube.mobile.ui.playback.MobilePlaybackActivity)) {
+            mRecreating = true;
+            recreate();
+        }
     }
 
     @Override

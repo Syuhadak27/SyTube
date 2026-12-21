@@ -78,6 +78,110 @@ final class AppPages {
                 context.getString(R.string.mobile_settings_liquid_glass_summary),
                 () -> com.newtube.mobile.ui.common.Glass.isLiquid(context),
                 enabled -> com.newtube.mobile.ui.common.Glass.setLiquid(context, enabled)));
+        // SyTube liquid glass (from SAMPLE-TEMA MeeTube): sheet style, battery saver, loader,
+        // accent, font, OG mode, card style and launch animation picks.
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_sheet_style))
+                .option(context.getString(R.string.mobile_settings_sheet_glass),
+                        context.getString(R.string.mobile_settings_sheet_glass_desc),
+                        com.newtube.mobile.ui.common.SheetGlass.STYLE_GLASS)
+                .option(context.getString(R.string.mobile_settings_sheet_amoled),
+                        context.getString(R.string.mobile_settings_sheet_amoled_desc),
+                        com.newtube.mobile.ui.common.SheetGlass.STYLE_AMOLED)
+                .option(context.getString(R.string.mobile_settings_sheet_mist),
+                        context.getString(R.string.mobile_settings_sheet_mist_desc),
+                        com.newtube.mobile.ui.common.SheetGlass.STYLE_MIST)
+                .bind(() -> com.newtube.mobile.ui.common.SheetGlass.style(context),
+                        style -> com.newtube.mobile.ui.common.SheetGlass.setStyle(context, style)));
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_battery_when))
+                .option(context.getString(R.string.mobile_settings_battery_light),
+                        context.getString(R.string.mobile_settings_battery_light_desc),
+                        com.newtube.mobile.ui.common.BatterySaver.LIGHT)
+                .option(context.getString(R.string.mobile_settings_battery_keep),
+                        context.getString(R.string.mobile_settings_battery_keep_desc),
+                        com.newtube.mobile.ui.common.BatterySaver.KEEP)
+                .bind(() -> com.newtube.mobile.ui.common.BatterySaver.mode(context),
+                        mode -> com.newtube.mobile.ui.common.BatterySaver.setMode(context, mode)));
+        rows.add(SettingsRow.toggle(
+                context.getString(R.string.mobile_settings_battery_manual),
+                context.getString(R.string.mobile_settings_battery_manual_summary),
+                () -> com.newtube.mobile.ui.common.BatterySaver.isManual(context),
+                enabled -> com.newtube.mobile.ui.common.BatterySaver.setManual(context, enabled)));
+        rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_battery_note)));
+        rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_loader))
+                .option(context.getString(R.string.mobile_loader_neon), com.newtube.mobile.ui.common.Loader.NEON)
+                .option(context.getString(R.string.mobile_loader_frosted), com.newtube.mobile.ui.common.Loader.FROSTED)
+                .option(context.getString(R.string.mobile_loader_cookie), com.newtube.mobile.ui.common.Loader.COOKIE)
+                .option(context.getString(R.string.mobile_loader_frosted_cookie), com.newtube.mobile.ui.common.Loader.FROSTED_COOKIE)
+                .option(context.getString(R.string.mobile_loader_liquid_ring), com.newtube.mobile.ui.common.Loader.LIQUID_RING)
+                .option(context.getString(R.string.mobile_loader_glass_orb), com.newtube.mobile.ui.common.Loader.GLASS_ORB)
+                .option(context.getString(R.string.mobile_loader_morphing_blob), com.newtube.mobile.ui.common.Loader.MORPHING_BLOB)
+                .option(context.getString(R.string.mobile_loader_glass_orbit), com.newtube.mobile.ui.common.Loader.GLASS_ORBIT)
+                .bind(() -> com.newtube.mobile.ui.common.Loader.current(context),
+                        loader -> com.newtube.mobile.ui.common.Loader.set(context, loader)));
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_accent))
+                .option(context.getString(R.string.mobile_accent_ember), 0)
+                .option(context.getString(R.string.mobile_accent_sakura), 1)
+                .option(context.getString(R.string.mobile_accent_sunset), 2)
+                .option(context.getString(R.string.mobile_accent_honey), 3)
+                .option(context.getString(R.string.mobile_accent_jade), 4)
+                .option(context.getString(R.string.mobile_accent_ocean), 5)
+                .option(context.getString(R.string.mobile_accent_amethyst), 6)
+                .option(context.getString(R.string.mobile_accent_pearl), 7)
+                .bind(() -> com.newtube.mobile.ui.common.Accent.index(context) == com.newtube.mobile.ui.common.Accent.CUSTOM
+                                ? 0 : com.newtube.mobile.ui.common.Accent.index(context),
+                        index -> com.newtube.mobile.ui.common.Accent.set(context, index)));
+        if (com.newtube.mobile.ui.common.AppFont.isSupported()) {
+            SettingsRow.Choice<String> fonts = SettingsRow.<String>choice(context.getString(R.string.mobile_settings_font))
+                    .option(com.newtube.mobile.ui.common.AppFont.preview(context,
+                            com.newtube.mobile.ui.common.AppFont.SYSTEM,
+                            context.getString(R.string.mobile_theme_system)),
+                            com.newtube.mobile.ui.common.AppFont.SYSTEM);
+            for (int i = 0; i < com.newtube.mobile.ui.common.AppFont.IDS.length; i++) {
+                fonts.option(com.newtube.mobile.ui.common.AppFont.preview(context,
+                        com.newtube.mobile.ui.common.AppFont.IDS[i],
+                        com.newtube.mobile.ui.common.AppFont.NAMES[i]),
+                        com.newtube.mobile.ui.common.AppFont.IDS[i]);
+            }
+            rows.add(fonts.bind(() -> com.newtube.mobile.ui.common.AppFont.current(context),
+                    font -> com.newtube.mobile.ui.common.AppFont.set(context, font)).needsRestart());
+        }
+        rows.add(SettingsRow.toggle(
+                context.getString(R.string.mobile_settings_youtube_mode),
+                context.getString(R.string.mobile_settings_youtube_mode_summary),
+                () -> com.newtube.mobile.ui.common.YouTubeMode.isOn(context),
+                on -> com.newtube.mobile.ui.common.YouTubeMode.setOn(context, on)).needsRestart());
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_card_style))
+                .option(context.getString(R.string.mobile_card_style_plain),
+                        context.getString(R.string.mobile_card_style_plain_desc), com.newtube.mobile.ui.common.AccentCard.PLAIN)
+                .option(context.getString(R.string.mobile_card_style_minimal),
+                        context.getString(R.string.mobile_card_style_minimal_desc), com.newtube.mobile.ui.common.AccentCard.MINIMAL)
+                .option(context.getString(R.string.mobile_card_style_ember),
+                        context.getString(R.string.mobile_card_style_ember_desc), com.newtube.mobile.ui.common.AccentCard.CORNER_EMBER)
+                .option(context.getString(R.string.mobile_card_style_frosted),
+                        context.getString(R.string.mobile_card_style_frosted_desc), com.newtube.mobile.ui.common.AccentCard.FROSTED_GLASS)
+                .option(context.getString(R.string.mobile_card_style_mist),
+                        context.getString(R.string.mobile_card_style_mist_desc), com.newtube.mobile.ui.common.AccentCard.ACCENT_MIST)
+                .option(context.getString(R.string.mobile_card_style_rim),
+                        context.getString(R.string.mobile_card_style_rim_desc), com.newtube.mobile.ui.common.AccentCard.LIT_RIM)
+                .option(context.getString(R.string.mobile_card_style_dual),
+                        context.getString(R.string.mobile_card_style_dual_desc), com.newtube.mobile.ui.common.AccentCard.DUAL_LIGHT)
+                .bind(() -> com.newtube.mobile.ui.common.AccentCard.style(context),
+                        style -> com.newtube.mobile.ui.common.AccentCard.setStyle(context, style)));
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_launch_animation))
+                .option(context.getString(R.string.mobile_launch_glass_tile),
+                        context.getString(R.string.mobile_launch_glass_tile_desc), com.newtube.mobile.ui.common.LaunchSplash.GLASS_TILE)
+                .option(context.getString(R.string.mobile_launch_glass_shadow),
+                        context.getString(R.string.mobile_launch_glass_shadow_desc), com.newtube.mobile.ui.common.LaunchSplash.GLASS_SHADOW)
+                .option(context.getString(R.string.mobile_launch_trace),
+                        context.getString(R.string.mobile_launch_trace_desc), com.newtube.mobile.ui.common.LaunchSplash.TRACE)
+                .option(context.getString(R.string.mobile_launch_pill),
+                        context.getString(R.string.mobile_launch_pill_desc), com.newtube.mobile.ui.common.LaunchSplash.PILL)
+                .option(context.getString(R.string.mobile_launch_ripple),
+                        context.getString(R.string.mobile_launch_ripple_desc), com.newtube.mobile.ui.common.LaunchSplash.RIPPLE)
+                .option(context.getString(R.string.mobile_launch_off),
+                        context.getString(R.string.mobile_launch_off_desc), com.newtube.mobile.ui.common.LaunchSplash.OFF)
+                .bind(() -> com.newtube.mobile.ui.common.LaunchSplash.style(context),
+                        style -> com.newtube.mobile.ui.common.LaunchSplash.setStyle(context, style)));
 
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_appearance), rows);
     }

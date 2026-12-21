@@ -116,4 +116,5 @@
     <color name="splash_sheen">#BFFFFFFF</color>
     <color name="meetube_toast_glass">#A3303034</color>
     <color name="meetube_toast_rim">#3DFFFFFF</color>
+    <color name="meetube_youtube_nav_tint">#D9F7F7F8</color>
 </resources>

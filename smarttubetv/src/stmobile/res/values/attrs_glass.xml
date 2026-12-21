@@ -15,4 +15,19 @@
         <attr name="glassFadeBottom" format="dimension" />
         <attr name="glassTopBar" format="boolean" />
     </declare-styleable>
+    <!-- SyTube liquid glass: YouTube-mode/nav shape attrs (SAMPLE-TEMA MeeTube defaults in Theme.NewTube). -->
+    <attr name="meetubeCardCorner" format="dimension" />
+    <attr name="meetubeRowCorner" format="dimension" />
+    <attr name="meetubeRelatedCorner" format="dimension" />
+    <attr name="meetubeNavCorner" format="dimension" />
+    <attr name="meetubeNavSideMargin" format="dimension" />
+    <attr name="meetubeNavBottomMargin" format="dimension" />
+    <attr name="meetubeNavMaxWidth" format="dimension" />
+    <attr name="meetubeNavTint" format="color" />
+    <attr name="meetubeNavItemBackground" format="reference" />
+    <attr name="meetubeNavLiquid" format="boolean" />
+    <!-- SyTube liquid glass: picked font families (AppFont). -->
+    <attr name="appFontRegular" format="reference|string" />
+    <attr name="appFontMedium" format="reference|string" />
+    <attr name="appFontBlack" format="reference|string" />
 </resources>
