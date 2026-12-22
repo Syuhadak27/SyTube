@@ -1,5 +1,13 @@
 # SyTube Changelog
 
+## 1.27.2 — 2026-12-22
+
+### Changed
+
+- fix(glass): reference mobile_glass_toast_rim, not mobile_toast_rim
+- Release v1.27.0
+- feat(glass): liquid-glass blur engine on the floating bars, sheets and pills
+
 ## 1.27.1 — 2026-12-22
 
 ### Changed
