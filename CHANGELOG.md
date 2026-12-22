@@ -1,5 +1,13 @@
 # SyTube Changelog
 
+## 1.27.1 — 2026-12-22
+
+### Changed
+
+- Release v1.27.0
+- feat(glass): liquid-glass blur engine on the floating bars, sheets and pills
+- Release v1.26.0
+
 ## 1.26.1 — 2026-12-21
 
 ### Changed
