@@ -1,5 +1,11 @@
 # SyTube — Novedades
 
+## 1.27.3 — 2026-12-22
+
+### Cambios
+
+- Actualizaciones y mejoras.
+
 ## 1.27.2 — 2026-12-22
 
 ### Cambios

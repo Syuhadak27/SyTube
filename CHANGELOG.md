@@ -1,5 +1,13 @@
 # SyTube Changelog
 
+## 1.27.3 — 2026-12-22
+
+### Changed
+
+- ci(release): delete the build artifact once the GitHub Release upload finishes
+- fix(glass): reference mobile_glass_toast_rim, not mobile_toast_rim
+- Release v1.27.0
+
 ## 1.27.2 — 2026-12-22
 
 ### Changed
