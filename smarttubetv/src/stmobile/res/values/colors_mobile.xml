@@ -71,15 +71,24 @@
     <color name="mobile_player_pill">#26FFFFFF</color>
     <color name="mobile_player_cast_active">#4FC3F7</color>
 
-    <!-- Apple design system: Light theme surfaces and borders. -->
-    <color name="mobile_glass_surface">#F2F2F7</color>
+    <!-- SYTUBE(glass): Light theme glass surfaces and borders. The capsule/pill surface is
+         translucent (72%) so the live blur under a GlassView/GlassDrawable bar shows through;
+         cards stay opaque (they are content surfaces, not glass). -->
+    <color name="mobile_glass_surface">#B8F2F2F7</color>
     <color name="mobile_glass_surface_card">#FFFFFF</color>
     <color name="mobile_glass_surface_control">#E5E5EA</color>
-    <color name="mobile_glass_highlight">@android:color/transparent</color>
+    <color name="mobile_glass_highlight">#80FFFFFF</color>
     <color name="mobile_glass_outline">#1A000000</color>
     <color name="mobile_glass_outline_subtle">#10000000</color>
     <color name="mobile_glass_divider">#1A000000</color>
     <color name="mobile_glass_shadow">#14000000</color>
+    <!-- ui.common.GlassView/GlassDrawable/SheetGlass tints, rims and sheens (light side). -->
+    <color name="mobile_glass_tint">#66FAFAFA</color>
+    <color name="mobile_sheet_glass">#D6FFFFFF</color>
+    <color name="mobile_sheet_mist">#B8F1F3F6</color>
+    <color name="mobile_glass_rim">#1F000000</color>
+    <color name="mobile_glass_sheen">#80FFFFFF</color>
+    <color name="mobile_glass_toast_rim">#3DFFFFFF</color>
 
     <!-- Floating navigation colors: vibrant red active icon filling -->
     <color name="mobile_floating_nav_active">#FF0033</color>

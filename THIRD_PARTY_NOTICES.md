@@ -39,6 +39,12 @@ separately from their code, and NewTube uses it under those terms:
 - **filepicker-lib** (`filepicker-lib/`) — **Apache-2.0**.
   See [`filepicker-lib/LICENSE`](filepicker-lib/LICENSE).
 
+- **Kyant backdrop** (github.com/Kyant0/backdrop v2.0.0) — © 2025 Kyant,
+  **Apache-2.0**. The rounded-rect refraction-with-dispersion and highlight AGSL
+  shaders in `smarttubetv/src/stmobile/java/com/newtube/mobile/ui/common/GlassView.java`
+  are ported from it (as vendored by BitChord, github.com/kushagrasinghx/BitChord,
+  via MeeTube).
+
 ## Submodules
 
 - **MediaServiceCore** and **SharedModules** — © yuliskov, **MIT** (same license

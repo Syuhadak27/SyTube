@@ -136,11 +136,14 @@
 
     </HorizontalScrollView>
 
-    <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
+    <!-- SYTUBE(glass): the GlassSource the floating header/bottom nav frost (GlassDrawable samples
+         its RenderNode, so the feed scrolling under the bars blurs live; below API 31 the bars
+         show their tint alone). The GlassViews/GlassDrawables sit OUTSIDE it, as siblings.
+         Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
          gesture when a section shows the error placeholder (the error overlay doesn't
          consume touches, so the pull still reaches this layout). -->
-    <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
-        android:id="@+id/mobile_content_swipe"
+    <com.newtube.mobile.ui.common.GlassSource
+        android:id="@+id/mobile_glass_source"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -148,16 +151,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mobile_category_scroll">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/mobile_content_grid"
+        <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+            android:id="@+id/mobile_content_swipe"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingBottom="@dimen/mobile_card_spacing"
-            android:scrollbars="vertical"
-            tools:listitem="@layout/item_video_card" />
+            android:layout_height="match_parent">
 
-    </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mobile_content_grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="@dimen/mobile_card_spacing"
+                android:scrollbars="vertical"
+                tools:listitem="@layout/item_video_card" />
+
+        </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
+
+    </com.newtube.mobile.ui.common.GlassSource>
 
     <include
         layout="@layout/mobile_feed_skeleton"

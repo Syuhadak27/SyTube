@@ -62,6 +62,11 @@ final class AppPages {
                 context.getString(R.string.mobile_settings_floating_bottom_nav_summary),
                 () -> AppearancePrefs.isFloatingBottomBarEnabled(context),
                 enabled -> AppearancePrefs.setFloatingBottomBarEnabled(context, enabled)));
+        rows.add(SettingsRow.toggle(
+                context.getString(R.string.mobile_settings_liquid_glass),
+                context.getString(R.string.mobile_settings_liquid_glass_summary),
+                () -> AppearancePrefs.isLiquidGlassEnabled(context),
+                enabled -> AppearancePrefs.setLiquidGlassEnabled(context, enabled)));
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_floating_nav_note)));
 
         rows.add(SettingsRow.divider());

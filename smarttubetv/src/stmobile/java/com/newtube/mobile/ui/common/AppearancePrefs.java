@@ -15,6 +15,7 @@ public final class AppearancePrefs {
     private static final String PREFS_NAME = "newtube_appearance";
     private static final String KEY_FLOATING_BOTTOM_BAR = "floating_bottom_bar";
     private static final String KEY_FLOATING_HEADER = "floating_header";
+    private static final String KEY_LIQUID_GLASS = "liquid_glass";
 
     public interface OnAppearanceChangeListener {
         void onAppearanceChanged();
@@ -57,6 +58,23 @@ public final class AppearancePrefs {
             return;
         }
         getPrefs(context).edit().putBoolean(KEY_FLOATING_BOTTOM_BAR, enabled).apply();
+        notifyListeners();
+    }
+
+    /**
+     * The Liquid glass effect on the floating bars, sheets and pills (ui.common.Glass):
+     * lens refraction, specular rim and grain over the live blur. Off, the same glass is a
+     * plain frosted blur. Default on; toggling notifies listeners so the browse bars re-apply.
+     */
+    public static boolean isLiquidGlassEnabled(Context context) {
+        return getPrefs(context).getBoolean(KEY_LIQUID_GLASS, true);
+    }
+
+    public static void setLiquidGlassEnabled(Context context, boolean enabled) {
+        if (isLiquidGlassEnabled(context) == enabled) {
+            return;
+        }
+        getPrefs(context).edit().putBoolean(KEY_LIQUID_GLASS, enabled).apply();
         notifyListeners();
     }
 

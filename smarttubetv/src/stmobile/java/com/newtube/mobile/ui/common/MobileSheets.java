@@ -45,6 +45,12 @@ public final class MobileSheets {
         BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(frame);
         behavior.setPeekHeight(height);
         behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        // SYTUBE(glass): frost the sheet with the page under it (the caller invokes this from
+        // onStart, once the dialog has showed; SheetGlass copies that page as the sheet opens).
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().getDecorView().post(() -> SheetGlass.frost(dialog));
+        }
     }
 
     private static int screenHeightPx(Context context) {

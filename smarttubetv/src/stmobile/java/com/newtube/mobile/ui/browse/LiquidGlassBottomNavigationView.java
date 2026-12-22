@@ -5,35 +5,40 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.newtube.mobile.ui.common.GlassDrawable;
+import com.newtube.mobile.ui.common.GlassSource;
 import com.newtube.mobile.ui.common.Haptics;
 
 /**
- * Apple Obsidian Black Floating Navigation Dock for SyTube.
+ * SyTube's floating navigation dock.
  *
- * <p>Implements a clean, solid Apple-grade dark obsidian navigation dock:
- * <ul>
- *   <li>Solid Obsidian Black surface (#141419) with restrained, subtle hairline outline.</li>
- *   <li>Zero liquid glass shaders, zero caustic reflections, zero water bubble distortion.</li>
- *   <li>Zero circular ripple bubbles on tap; flat and clean touch interaction.</li>
- *   <li>Discrete tactile Apple haptic tick on destination selection.</li>
- *   <li>Strictly hardware-accelerated Canvas &amp; Paint; zero per-frame object allocation.</li>
- *   <li>Clean toggleable mode: reverts to standard full-width bar when floating mode is disabled.</li>
- * </ul>
+ * <p>Floating, the dock's body is real liquid glass: {@link #applyGlass(GlassSource)} puts a
+ * {@link GlassDrawable} behind the items, which re-draws the page under the dock from its
+ * GlassSource RenderNode, saturated and blurred, under a translucent tint with grain and a
+ * specular rim (API 31+; the tint alone below it, and a flat frost with Liquid glass off).
+ * The flat obsidian paints below remain only as the no-source fallback. Also: zero circular
+ * ripple bubbles on tap, a discrete haptic tick on selection, and a clean revert to the
+ * standard full-width bar when floating mode is disabled.
  */
 public class LiquidGlassBottomNavigationView extends BottomNavigationView {
 
     private boolean mFloatingEnabled = false;
+    /** The GlassDrawable body is applied: the flat paints in dispatchDraw stand down for it. */
+    private boolean mGlassApplied = false;
 
     // Geometry & Paths (pre-allocated to avoid GC churn)
     private final RectF mCapsuleRect = new RectF();
@@ -91,6 +96,30 @@ public class LiquidGlassBottomNavigationView extends BottomNavigationView {
             setItemBackground(null);
             // Disable circular ripple bubble effect when tapping
             setItemRippleColor(ColorStateList.valueOf(Color.TRANSPARENT));
+        } else {
+            mGlassApplied = false;
+            setClipToOutline(false);
+            setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+        }
+        invalidate();
+    }
+
+    /**
+     * Puts the live liquid-glass body behind the dock: a {@link GlassDrawable} pill sampling
+     * {@code source} (the page, which must not contain this view), its outline clipped to the
+     * capsule so the elevation shadow follows the pill. Call after any background clear.
+     */
+    public void applyGlass(@Nullable GlassSource source) {
+        mGlassApplied = source != null;
+        if (source != null) {
+            GlassDrawable.apply(this, source, 0);
+            setOutlineProvider(new ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, Outline outline) {
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), view.getHeight() / 2f);
+                }
+            });
+            setClipToOutline(true);
         }
         invalidate();
     }
@@ -180,14 +209,18 @@ public class LiquidGlassBottomNavigationView extends BottomNavigationView {
 
         float pillRadius = h / 2f;
 
-        // 1. Ambient Apple Drop Shadow
-        canvas.drawRoundRect(0f, dp(2f), (float) w, (float) h + dp(3f), pillRadius, pillRadius, mShadowPaint);
+        if (!mGlassApplied) {
+            // 1. Ambient Apple Drop Shadow
+            canvas.drawRoundRect(0f, dp(2f), (float) w, (float) h + dp(3f), pillRadius, pillRadius, mShadowPaint);
 
-        // 2. Solid Apple Obsidian Body (pure obsidian black surface, no liquid, no shaders)
-        canvas.drawRoundRect(mCapsuleRect, pillRadius, pillRadius, mDockBodyPaint);
+            // 2. Flat obsidian body: only the fallback when no GlassDrawable glass is applied.
+            canvas.drawRoundRect(mCapsuleRect, pillRadius, pillRadius, mDockBodyPaint);
 
-        // 3. Hairline Outline
-        canvas.drawRoundRect(mCapsuleRect, pillRadius, pillRadius, mDockOutlinePaint);
+            // 3. Hairline Outline
+            canvas.drawRoundRect(mCapsuleRect, pillRadius, pillRadius, mDockOutlinePaint);
+        }
+        // With the glass applied, its drawable already painted the pill behind us (View.draw
+        // draws the background before dispatchDraw) and the outline provider clips its shadow.
 
         // 4. Clip children strictly within the capsule
         canvas.save();

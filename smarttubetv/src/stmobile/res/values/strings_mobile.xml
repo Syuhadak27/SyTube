@@ -495,6 +495,8 @@
     <string name="mobile_settings_floating_nav_bar_summary">Float the navigation bar in a sleek liquid glass capsule</string>
     <string name="mobile_settings_floating_nav_bar_note">Replaces conventional full-width bars with horizontally centered floating capsules with liquid glass styling.</string>
     <string name="mobile_settings_floating_nav_note">Replaces conventional full-width bars with horizontally centered floating capsules with liquid glass styling.</string>
+    <string name="mobile_settings_liquid_glass">Liquid glass</string>
+    <string name="mobile_settings_liquid_glass_summary">Lens refraction, light and grain on the glass bars, sheets and pills. Off: a plain frosted blur</string>
     <string name="mobile_nav_shorts">Shorts</string>
     <string name="mobile_nav_create">Create</string>
     <string name="mobile_create_not_supported">Uploading and creation are not available in SyTube</string>

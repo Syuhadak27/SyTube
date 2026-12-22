@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SYTUBE(glass): GlassView's shape and tint (ported from MeeTube's attrs_meetube.xml). -->
+    <declare-styleable name="GlassView">
+        <attr name="glassCornerRadius" format="dimension" />
+        <attr name="glassTint" format="color" />
+        <attr name="glassLiquid" format="boolean" />
+        <!-- On a surface that is already glass (a frosted sheet): no backdrop of its own, and the
+             tint stays see-through instead of the near-opaque no-backdrop fallback. -->
+        <attr name="glassOnGlass" format="boolean" />
+        <!-- The widest it grows; centre it with its layout gravity. -->
+        <attr name="glassMaxWidth" format="dimension" />
+        <!-- A flat bar's frost thins out to nothing over this much of its bottom (Settings' top bar). -->
+        <attr name="glassFadeBottom" format="dimension" />
+        <!-- A screen's top bar (or a pill on it): on a low-end phone its tint alone, no live blur. -->
+        <attr name="glassTopBar" format="boolean" />
+    </declare-styleable>
+
+    <!-- ui.common.SheetGlass: tags for a docked sheet's cover and its rim overlay. -->
+    <item name="mobile_sheet_docked" type="id" />
+    <item name="mobile_sheet_rim" type="id" />
+</resources>

@@ -383,7 +383,14 @@ public class MobileAppDialogActivity extends MobileActivity implements AppDialog
     private void configureSheet() {
         mScrim.setVisibility(View.VISIBLE);
         mHandle.setVisibility(View.VISIBLE);
-        mContent.setBackgroundResource(R.drawable.bg_mobile_sheet);
+        mContent.setBackgroundResource(R.drawable.bg_glass_sheet);
+        // SYTUBE(glass): frosted with the screen under this one, once laid out (a sheet lives in
+        // its own window, so SheetGlass copies that page once as the sheet opens - live over the
+        // player - and paints the blurred copy only inside the sheet).
+        mContent.post(() -> {
+            android.app.Activity page = com.newtube.mobile.ui.common.SheetGlass.backdrop();
+            com.newtube.mobile.ui.common.SheetGlass.frost(mContent, page);
+        });
         // NEWTUBE(theme): in the light theme the sheet window draws edge to edge, so the scrim also
         // dims the status-bar band (a fitted window left it as an undimmed white strip over the
         // dimmed page, or over the player's black video band) and its icons are light over it; the

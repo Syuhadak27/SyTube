@@ -38,15 +38,23 @@
     <color name="dialog_hint_color">#4DFFFFFF</color>
     <color name="dialog_proxy_hint_color">#80FFFFFF</color>
 
-    <!-- Apple Obsidian Black design system: Solid obsidian dark surfaces, NO liquid glass. -->
-    <color name="mobile_glass_surface">#141419</color>
+    <!-- SYTUBE(glass): the same obsidian surfaces, now translucent (70%) where they are glassen
+         bars/pills, so the real blur underneath shows; cards stay opaque content surfaces. -->
+    <color name="mobile_glass_surface">#B3141419</color>
     <color name="mobile_glass_surface_card">#16161D</color>
     <color name="mobile_glass_surface_control">#1B1B22</color>
-    <color name="mobile_glass_highlight">@android:color/transparent</color>
+    <color name="mobile_glass_highlight">#33FFFFFF</color>
     <color name="mobile_glass_outline">#282836</color>
     <color name="mobile_glass_outline_subtle">#1F1F2B</color>
     <color name="mobile_glass_divider">#1F1F2B</color>
     <color name="mobile_glass_shadow">#66000000</color>
+    <!-- ui.common.GlassView/GlassDrawable/SheetGlass tints, rims and sheens (dark side). -->
+    <color name="mobile_glass_tint">#66000000</color>
+    <color name="mobile_sheet_glass">#A6000000</color>
+    <color name="mobile_sheet_mist">#8C3A3D42</color>
+    <color name="mobile_glass_rim">#3DFFFFFF</color>
+    <color name="mobile_glass_sheen">#1AFFFFFF</color>
+    <color name="mobile_glass_toast_rim">#3DFFFFFF</color>
 
     <!-- Apple navigation bar colors: vibrant red active icon filling -->
     <color name="mobile_floating_nav_active">#FF0033</color>

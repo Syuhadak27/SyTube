@@ -77,6 +77,8 @@ import com.newtube.mobile.ui.common.AppearancePrefs;
 import com.newtube.mobile.ui.common.FeedCache;
 import com.newtube.mobile.ui.common.FeedSwapWarmup;
 import com.newtube.mobile.ui.common.FrameGate;
+import com.newtube.mobile.ui.common.GlassDrawable;
+import com.newtube.mobile.ui.common.GlassSource;
 import com.newtube.mobile.ui.common.MobileActivity;
 import com.newtube.mobile.ui.common.MobileSnackbar;
 import com.newtube.mobile.ui.common.Motion;
@@ -158,6 +160,9 @@ public class MobileBrowseActivity extends MobileActivity
 
     private RecyclerView mContentGrid;
     private SwipeRefreshLayout mContentSwipe;
+    /** SYTUBE(glass): the source the floating header/nav frost; its layout params take the
+     *  margins applyNavigationMode used to put on the swipe layout (its parent now). */
+    private GlassSource mGlassSource;
     private View mFeedSkeleton;
     /** NEWTUBE(motion): last session's cards for the current section, shown only if its load fails. */
     @androidx.annotation.Nullable
@@ -307,6 +312,7 @@ public class MobileBrowseActivity extends MobileActivity
     private void bindViews() {
         mContentGrid = findViewById(R.id.mobile_content_grid);
         mContentSwipe = findViewById(R.id.mobile_content_swipe);
+        mGlassSource = findViewById(R.id.mobile_glass_source);
         mFeedSkeleton = findViewById(R.id.mobile_feed_skeleton);
         setupSwipeRefresh();
         mBottomNav = findViewById(R.id.mobile_bottom_nav);
@@ -422,6 +428,10 @@ public class MobileBrowseActivity extends MobileActivity
         });
 
         findViewById(R.id.mobile_mini_close).setOnClickListener(v -> closeMiniPlayer());
+        // SYTUBE(glass): the mini buttons' frosted discs (no source to sample: the video texture
+        // itself, so the see-through tint with rim and grain, as GlassDrawable's no-source case).
+        GlassDrawable.applyButton(mMiniPlayPause, null, 0, false);
+        GlassDrawable.applyButton(findViewById(R.id.mobile_mini_close), null, 0, false);
         // NEWTUBE(motion): or swipe the card away sideways.
         mMiniSwipe = com.newtube.mobile.ui.playback.MiniCardSwipe.attach(mMiniPlayerBar,
                 new com.newtube.mobile.ui.playback.MiniCardSwipe.Callback() {
@@ -1062,7 +1072,17 @@ public class MobileBrowseActivity extends MobileActivity
                 hLp.setMargins(sideMargin, topMargin, sideMargin, 0);
                 mHeaderContainer.setLayoutParams(hLp);
 
-                mHeaderContainer.setBackgroundResource(R.drawable.bg_glass_capsule);
+                // SYTUBE(glass): real blur of the page under the capsule (GlassDrawable over the
+                // GlassSource), not the flat bg_glass_capsule it wore before. Below API 31, or
+                // with Liquid glass off, GlassDrawable draws its frosted tint alone.
+                GlassDrawable.apply(mHeaderContainer, mGlassSource, 0);
+                mHeaderContainer.setOutlineProvider(new ViewOutlineProvider() {
+                    @Override
+                    public void getOutline(View view, Outline outline) {
+                        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), view.getHeight() / 2f);
+                    }
+                });
+                mHeaderContainer.setClipToOutline(true);
                 mHeaderContainer.setElevation(dp(6));
                 mHeaderContainer.setPadding(dp(6), 0, dp(6), 0);
 
@@ -1083,9 +1103,9 @@ public class MobileBrowseActivity extends MobileActivity
                     mCategoryScroll.setLayoutParams(catLp);
                 }
                 if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mGlassSource.getLayoutParams();
                     swipeLp.topMargin = dp(4);
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mGlassSource.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
@@ -1104,6 +1124,7 @@ public class MobileBrowseActivity extends MobileActivity
                 mHeaderContainer.setLayoutParams(hLp);
 
                 mHeaderContainer.setBackgroundResource(R.color.mobile_color_background);
+                mHeaderContainer.setClipToOutline(false);
                 mHeaderContainer.setElevation(0);
                 mHeaderContainer.setPadding(0, 0, 0, 0);
                 ViewCompat.setOnApplyWindowInsetsListener(mHeaderContainer, null);
@@ -1114,9 +1135,9 @@ public class MobileBrowseActivity extends MobileActivity
                     mCategoryScroll.setLayoutParams(catLp);
                 }
                 if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mGlassSource.getLayoutParams();
                     swipeLp.topMargin = 0;
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mGlassSource.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
@@ -1158,6 +1179,12 @@ public class MobileBrowseActivity extends MobileActivity
                 mBottomNav.setBackgroundColor(Color.TRANSPARENT);
                 mBottomNav.setItemBackground(null);
                 mBottomNav.setItemRippleColor(ColorStateList.valueOf(Color.TRANSPARENT));
+                // SYTUBE(glass): the dock's body is now the live-blurred glass itself (after the
+                // background clears above, which would wipe it); the view's own flat paints stand
+                // down while it is applied (LiquidGlassBottomNavigationView#applyGlass).
+                if (mBottomNav instanceof LiquidGlassBottomNavigationView) {
+                    ((LiquidGlassBottomNavigationView) mBottomNav).applyGlass(mGlassSource);
+                }
                 mBottomNav.setElevation(dp(8));
                 mBottomNav.setItemIconSize(dp(22));
                 mBottomNav.setItemTextAppearanceActive(R.style.MobileFloatingBottomNavText);
@@ -1188,10 +1215,10 @@ public class MobileBrowseActivity extends MobileActivity
                 });
 
                 if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mGlassSource.getLayoutParams();
                     swipeLp.bottomToTop = ConstraintLayout.LayoutParams.UNSET;
                     swipeLp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mGlassSource.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();
@@ -1241,10 +1268,10 @@ public class MobileBrowseActivity extends MobileActivity
                 });
 
                 if (mContentSwipe != null) {
-                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mContentSwipe.getLayoutParams();
+                    ConstraintLayout.LayoutParams swipeLp = (ConstraintLayout.LayoutParams) mGlassSource.getLayoutParams();
                     swipeLp.bottomToTop = R.id.mobile_bottom_nav;
                     swipeLp.bottomToBottom = ConstraintLayout.LayoutParams.UNSET;
-                    mContentSwipe.setLayoutParams(swipeLp);
+                    mGlassSource.setLayoutParams(swipeLp);
                 }
                 if (mYouPanel != null) {
                     ConstraintLayout.LayoutParams youLp = (ConstraintLayout.LayoutParams) mYouPanel.getLayoutParams();

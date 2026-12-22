@@ -171,6 +171,11 @@ public class MobileMainApplication extends MainApplication {
         // Release-visible launch milestones + the "first frame drawn" hook used below.
         LaunchMilestones.install(this);
 
+        // SYTUBE(glass): remember the screen under a sheet, so the sheet frosts it (SheetGlass);
+        // over the player the frost stays live while the video plays on underneath.
+        com.newtube.mobile.ui.common.SheetGlass.track(this, MobileAppDialogActivity.class);
+        com.newtube.mobile.ui.common.SheetGlass.liveOver(MobilePlaybackActivity.class);
+
         // Counts our started screens from the first one on, so a PiP the user opened from the
         // player menu is not "restored" by Home gaining focus under it (SystemPipBridge).
         SystemPipBridge.install(this);
