@@ -317,7 +317,7 @@ public final class SheetGlass {
         android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
         line.setCornerRadius(cornerPx);
         // the message pill: the player pills' white hairline (GlassDrawable), dark in both themes
-        int lineColor = ContextCompat.getColor(context, sheenToo ? R.color.mobile_glass_rim : R.color.mobile_toast_rim);
+        int lineColor = ContextCompat.getColor(context, sheenToo ? R.color.mobile_glass_rim : R.color.mobile_glass_toast_rim);
         line.setStroke(Math.max(1, Math.round(density)), lineColor);
         android.graphics.drawable.LayerDrawable rim = new android.graphics.drawable.LayerDrawable(
                 sheenToo ? new Drawable[] {sheen, line} : new Drawable[] {line});
