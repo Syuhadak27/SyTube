@@ -1,0 +1,712 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :appupdatechecker2:preBuild UP-TO-DATE
+> Task :appupdatechecker2:preReleaseBuild UP-TO-DATE
+> Task :appupdatechecker2:mergeReleaseJniLibFolders
+> Task :appupdatechecker2:mergeReleaseNativeLibs NO-SOURCE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preReleaseBuild UP-TO-DATE
+> Task :appupdatechecker2:copyReleaseJniLibsProjectOnly
+> Task :common:mergeReleaseJniLibFolders
+> Task :common:mergeReleaseNativeLibs NO-SOURCE
+> Task :doubletapplayerview-media3:preBuild UP-TO-DATE
+> Task :common:copyReleaseJniLibsProjectOnly
+> Task :doubletapplayerview-media3:preReleaseBuild UP-TO-DATE
+> Task :doubletapplayerview-media3:mergeReleaseJniLibFolders
+> Task :doubletapplayerview-media3:mergeReleaseNativeLibs NO-SOURCE
+> Task :filepicker-lib:preBuild UP-TO-DATE
+> Task :doubletapplayerview-media3:copyReleaseJniLibsProjectOnly
+> Task :filepicker-lib:preReleaseBuild UP-TO-DATE
+> Task :filepicker-lib:mergeReleaseJniLibFolders
+> Task :filepicker-lib:mergeReleaseNativeLibs NO-SOURCE
+> Task :j2v8:preBuild UP-TO-DATE
+> Task :j2v8:preReleaseBuild UP-TO-DATE
+> Task :filepicker-lib:copyReleaseJniLibsProjectOnly
+> Task :j2v8:mergeReleaseJniLibFolders
+> Task :mediaserviceinterfaces:preBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:preReleaseBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:mergeReleaseJniLibFolders
+> Task :mediaserviceinterfaces:mergeReleaseNativeLibs NO-SOURCE
+> Task :sabr-media3:preBuild UP-TO-DATE
+> Task :sabr-media3:preReleaseBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:copyReleaseJniLibsProjectOnly
+> Task :sabr-media3:mergeReleaseJniLibFolders
+> Task :sabr-media3:mergeReleaseNativeLibs NO-SOURCE
+> Task :sharedutils:preBuild UP-TO-DATE
+> Task :sharedutils:preReleaseBuild UP-TO-DATE
+> Task :sabr-media3:copyReleaseJniLibsProjectOnly
+> Task :sharedutils:mergeReleaseJniLibFolders
+> Task :sharedutils:mergeReleaseNativeLibs NO-SOURCE
+> Task :slidableactivity:preBuild UP-TO-DATE
+> Task :slidableactivity:preReleaseBuild UP-TO-DATE
+> Task :sharedutils:copyReleaseJniLibsProjectOnly
+> Task :slidableactivity:mergeReleaseJniLibFolders
+> Task :slidableactivity:mergeReleaseNativeLibs NO-SOURCE
+> Task :smarttubetv:preBuild UP-TO-DATE
+> Task :smarttubetv:preStmobileReleaseBuild UP-TO-DATE
+> Task :slidableactivity:copyReleaseJniLibsProjectOnly
+> Task :smarttubetv:mergeStmobileReleaseJniLibFolders
+> Task :youtubeapi:preBuild UP-TO-DATE
+> Task :youtubeapi:preReleaseBuild UP-TO-DATE
+> Task :youtubeapi:mergeReleaseJniLibFolders
+> Task :youtubeapi:mergeReleaseNativeLibs NO-SOURCE
+> Task :youtubeapi:copyReleaseJniLibsProjectOnly
+> Task :appupdatechecker2:generateReleaseResources
+> Task :appupdatechecker2:packageReleaseResources
+> Task :appupdatechecker2:processReleaseNavigationResources
+> Task :j2v8:mergeReleaseNativeLibs
+> Task :sharedutils:generateReleaseResources
+> Task :sharedutils:packageReleaseResources
+> Task :sharedutils:processReleaseNavigationResources
+> Task :sharedutils:generateReleaseBuildConfig
+> Task :appupdatechecker2:parseReleaseLocalResources
+> Task :appupdatechecker2:javaPreCompileRelease
+> Task :common:generateReleaseBuildConfig
+> Task :sharedutils:parseReleaseLocalResources
+> Task :common:generateReleaseResources
+> Task :j2v8:copyReleaseJniLibsProjectOnly
+> Task :sharedutils:javaPreCompileRelease
+> Task :sharedutils:generateReleaseRFile
+> Task :appupdatechecker2:generateReleaseRFile
+> Task :smarttubetv:mergeStmobileReleaseNativeLibs
+> Task :smarttubetv:stripStmobileReleaseDebugSymbols
+> Task :common:packageReleaseResources
+> Task :common:processReleaseNavigationResources
+> Task :filepicker-lib:generateReleaseResources
+> Task :common:parseReleaseLocalResources
+> Task :filepicker-lib:packageReleaseResources
+> Task :filepicker-lib:processReleaseNavigationResources
+> Task :mediaserviceinterfaces:generateReleaseResources
+> Task :mediaserviceinterfaces:packageReleaseResources
+> Task :mediaserviceinterfaces:processReleaseNavigationResources
+> Task :filepicker-lib:parseReleaseLocalResources
+> Task :mediaserviceinterfaces:parseReleaseLocalResources
+> Task :smarttubetv:extractStmobileReleaseNativeSymbolTables
+> Task :mediaserviceinterfaces:generateReleaseRFile
+> Task :slidableactivity:generateReleaseResources
+> Task :slidableactivity:packageReleaseResources
+> Task :slidableactivity:processReleaseNavigationResources
+> Task :filepicker-lib:generateReleaseRFile
+> Task :j2v8:generateReleaseResources
+> Task :slidableactivity:parseReleaseLocalResources
+> Task :j2v8:packageReleaseResources
+> Task :j2v8:processReleaseNavigationResources
+> Task :j2v8:parseReleaseLocalResources
+> Task :slidableactivity:generateReleaseRFile
+> Task :j2v8:generateReleaseRFile
+> Task :youtubeapi:generateReleaseResources
+> Task :youtubeapi:packageReleaseResources
+> Task :youtubeapi:processReleaseNavigationResources
+> Task :filepicker-lib:compileReleaseKotlin NO-SOURCE
+> Task :youtubeapi:parseReleaseLocalResources
+> Task :filepicker-lib:javaPreCompileRelease
+> Task :youtubeapi:generateReleaseRFile
+
+> Task :filepicker-lib:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :filepicker-lib:bundleLibCompileToJarRelease
+> Task :mediaserviceinterfaces:javaPreCompileRelease
+> Task :slidableactivity:compileReleaseKotlin NO-SOURCE
+> Task :slidableactivity:javaPreCompileRelease
+> Task :common:generateReleaseRFile
+
+> Task :slidableactivity:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :slidableactivity:bundleLibCompileToJarRelease
+> Task :j2v8:compileReleaseKotlin NO-SOURCE
+> Task :j2v8:javaPreCompileRelease
+> Task :youtubeapi:javaPreCompileRelease
+
+> Task :j2v8:compileReleaseJavaWithJavac
+Note: /home/runner/work/SyTube/SyTube/SharedModules/j2v8/src/main/java/com/eclipsesource/v8/utils/V8ObjectUtils.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :j2v8:bundleLibCompileToJarRelease
+> Task :common:javaPreCompileRelease
+> Task :doubletapplayerview-media3:generateReleaseResources
+> Task :doubletapplayerview-media3:packageReleaseResources
+> Task :doubletapplayerview-media3:processReleaseNavigationResources
+> Task :doubletapplayerview-media3:javaPreCompileRelease
+> Task :doubletapplayerview-media3:parseReleaseLocalResources
+> Task :sabr-media3:generateReleaseResources
+> Task :sabr-media3:packageReleaseResources
+> Task :sabr-media3:processReleaseNavigationResources
+> Task :doubletapplayerview-media3:generateReleaseRFile
+> Task :sabr-media3:parseReleaseLocalResources
+> Task :smarttubetv:mergeStmobileReleaseNativeDebugMetadata
+> Task :sabr-media3:generateReleaseRFile
+
+> Task :sabr-media3:generateSabrProto
+sabr/videostreaming/streamer_context.proto:5:1: warning: Import sabr/videostreaming/playback_cookie.proto is unused.
+
+> Task :sabr-media3:compileReleaseKotlin NO-SOURCE
+> Task :sabr-media3:javaPreCompileRelease
+> Task :filepicker-lib:bundleLibRuntimeToDirRelease
+
+> Task :sabr-media3:compileReleaseJavaWithJavac
+Note: /home/runner/work/SyTube/SyTube/sabr-media3/src/main/java/com/newtube/sabr/SabrMediaSource.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :sabr-media3:bundleLibRuntimeToDirRelease
+> Task :sharedutils:compileReleaseKotlin
+
+> Task :sharedutils:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :sharedutils:bundleLibCompileToJarRelease
+> Task :appupdatechecker2:compileReleaseKotlin NO-SOURCE
+> Task :sharedutils:bundleLibRuntimeToDirRelease
+> Task :doubletapplayerview-media3:compileReleaseKotlin
+
+> Task :appupdatechecker2:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :appupdatechecker2:bundleLibCompileToJarRelease
+> Task :mediaserviceinterfaces:compileReleaseKotlin NO-SOURCE
+> Task :mediaserviceinterfaces:compileReleaseJavaWithJavac
+> Task :mediaserviceinterfaces:bundleLibCompileToJarRelease
+> Task :mediaserviceinterfaces:bundleLibRuntimeToDirRelease
+> Task :appupdatechecker2:bundleLibRuntimeToDirRelease
+> Task :doubletapplayerview-media3:compileReleaseJavaWithJavac
+> Task :doubletapplayerview-media3:bundleLibRuntimeToDirRelease
+> Task :slidableactivity:bundleLibRuntimeToDirRelease
+> Task :j2v8:bundleLibRuntimeToDirRelease
+> Task :doubletapplayerview-media3:bundleLibCompileToJarRelease
+> Task :smarttubetv:checkStmobileReleaseDuplicateClasses
+> Task :sabr-media3:bundleLibCompileToJarRelease
+> Task :smarttubetv:generateStmobileReleaseBuildConfig
+> Task :smarttubetv:generateStmobileReleaseResources
+> Task :smarttubetv:packageStmobileReleaseResources
+> Task :smarttubetv:processStmobileReleaseNavigationResources
+> Task :smarttubetv:javaPreCompileStmobileRelease
+> Task :appupdatechecker2:mapReleaseSourceSetPaths
+> Task :common:mapReleaseSourceSetPaths
+> Task :smarttubetv:parseStmobileReleaseLocalResources
+> Task :appupdatechecker2:compileReleaseLibraryResources
+> Task :doubletapplayerview-media3:mapReleaseSourceSetPaths
+> Task :doubletapplayerview-media3:compileReleaseLibraryResources
+> Task :filepicker-lib:mapReleaseSourceSetPaths
+> Task :common:compileReleaseLibraryResources
+> Task :j2v8:mapReleaseSourceSetPaths
+> Task :j2v8:compileReleaseLibraryResources
+> Task :smarttubetv:generateStmobileReleaseRFile
+> Task :filepicker-lib:compileReleaseLibraryResources
+> Task :mediaserviceinterfaces:mapReleaseSourceSetPaths
+> Task :mediaserviceinterfaces:compileReleaseLibraryResources
+> Task :sabr-media3:mapReleaseSourceSetPaths
+> Task :sabr-media3:compileReleaseLibraryResources
+> Task :sharedutils:mapReleaseSourceSetPaths
+> Task :slidableactivity:mapReleaseSourceSetPaths
+> Task :slidableactivity:compileReleaseLibraryResources
+> Task :appupdatechecker2:writeReleaseAarMetadata
+> Task :sharedutils:compileReleaseLibraryResources
+> Task :common:writeReleaseAarMetadata
+> Task :doubletapplayerview-media3:writeReleaseAarMetadata
+> Task :filepicker-lib:writeReleaseAarMetadata
+> Task :j2v8:writeReleaseAarMetadata
+> Task :mediaserviceinterfaces:writeReleaseAarMetadata
+> Task :sabr-media3:writeReleaseAarMetadata
+> Task :sharedutils:writeReleaseAarMetadata
+> Task :slidableactivity:writeReleaseAarMetadata
+> Task :youtubeapi:writeReleaseAarMetadata
+> Task :smarttubetv:mapStmobileReleaseSourceSetPaths
+> Task :smarttubetv:compileStmobileReleaseNavigationResources
+> Task :smarttubetv:checkStmobileReleaseAarMetadata
+> Task :smarttubetv:createStmobileReleaseCompatibleScreenManifests
+> Task :appupdatechecker2:extractDeepLinksRelease
+> Task :common:extractDeepLinksRelease
+
+> Task :smarttubetv:mergeStmobileReleaseResources
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hi/values-hi.xml:56:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hi/values-hi.xml:382:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hi/values-hi.xml:383:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hi/values-hi.xml:384:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hu/values-hu.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hu/values-hu.xml:512:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hu/values-hu.xml:513:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hu/values-hu.xml:514:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hr/values-hr.xml:54:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hr/values-hr.xml:333:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hr/values-hr.xml:334:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-hr/values-hr.xml:335:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:337:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh/values-zh.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-it/values-it.xml:78:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh/values-zh.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh/values-zh.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh/values-zh.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-it/values-it.xml:527:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-it/values-it.xml:528:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-it/values-it.xml:529:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:808:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:809:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:810:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rPT/values-pt-rPT.xml:66:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-iw/values-iw.xml:75:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-iw/values-iw.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-iw/values-iw.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-iw/values-iw.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rPT/values-pt-rPT.xml:503:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rPT/values-pt-rPT.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rPT/values-pt-rPT.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-bg/values-bg.xml:58:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-bg/values-bg.xml:399:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-bg/values-bg.xml:400:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-bg/values-bg.xml:401:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sk/values-sk.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sk/values-sk.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sk/values-sk.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sk/values-sk.xml:506:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sl/values-sl.xml:37:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ca/values-ca.xml:54:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sq/values-sq.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ca/values-ca.xml:348:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ca/values-ca.xml:349:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ca/values-ca.xml:350:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sq/values-sq.xml:486:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sq/values-sq.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sq/values-sq.xml:488:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-cs/values-cs.xml:78:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ko/values-ko.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-cs/values-cs.xml:523:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-cs/values-cs.xml:524:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-cs/values-cs.xml:525:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ko/values-ko.xml:492:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ko/values-ko.xml:493:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ko/values-ko.xml:494:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-gl-rES/values-gl-rES.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-gl-rES/values-gl-rES.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-gl-rES/values-gl-rES.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-gl-rES/values-gl-rES.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fa-rIR/values-fa-rIR.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fa-rIR/values-fa-rIR.xml:476:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fa-rIR/values-fa-rIR.xml:477:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fa-rIR/values-fa-rIR.xml:478:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-da/values-da.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-de/values-de.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-da/values-da.xml:486:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-da/values-da.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-da/values-da.xml:488:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-de/values-de.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-de/values-de.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-de/values-de.xml:506:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-es/values-es.xml:82:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-el/values-el.xml:66:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-el/values-el.xml:496:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-el/values-el.xml:497:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-el/values-el.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-es/values-es.xml:547:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-es/values-es.xml:548:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-es/values-es.xml:549:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-et/values-et.xml:59:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-et/values-et.xml:420:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-et/values-et.xml:421:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-et/values-et.xml:422:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nb/values-nb.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nb/values-nb.xml:485:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nb/values-nb.xml:486:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nb/values-nb.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fi/values-fi.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fi/values-fi.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fi/values-fi.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fi/values-fi.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ar/values-ar.xml:75:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ar/values-ar.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ar/values-ar.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ar/values-ar.xml:522:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-az/values-az.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-az/values-az.xml:497:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-az/values-az.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-az/values-az.xml:499:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-in/values-in.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ru/values-ru.xml:79:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-in/values-in.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-in/values-in.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-in/values-in.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ru/values-ru.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ru/values-ru.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ru/values-ru.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sr/values-sr.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sr/values-sr.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sr/values-sr.xml:488:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sr/values-sr.xml:489:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sv/values-sv.xml:66:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ja/values-ja.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sv/values-sv.xml:496:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sv/values-sv.xml:497:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-sv/values-sv.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ja/values-ja.xml:512:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ja/values-ja.xml:513:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ja/values-ja.xml:514:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-th/values-th.xml:37:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-tr/values-tr.xml:78:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ro/values-ro.xml:63:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-tr/values-tr.xml:525:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-tr/values-tr.xml:526:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-tr/values-tr.xml:527:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ro/values-ro.xml:457:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ro/values-ro.xml:458:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-ro/values-ro.xml:459:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-lt/values-lt.xml:49:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-lt/values-lt.xml:282:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-lt/values-lt.xml:283:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-lt/values-lt.xml:284:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh-rTW/values-zh-rTW.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rBR/values-pt-rBR.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh-rTW/values-zh-rTW.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh-rTW/values-zh-rTW.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-zh-rTW/values-zh-rTW.xml:506:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rBR/values-pt-rBR.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rBR/values-pt-rBR.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pt-rBR/values-pt-rBR.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-te/values-te.xml:13:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pl/values-pl.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pl/values-pl.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pl/values-pl.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-pl/values-pl.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-uk/values-uk.xml:79:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-uk/values-uk.xml:516:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-uk/values-uk.xml:517:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-uk/values-uk.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-vi/values-vi.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-vi/values-vi.xml:511:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-vi/values-vi.xml:512:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-vi/values-vi.xml:513:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nl/values-nl.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nl/values-nl.xml:499:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nl/values-nl.xml:500:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-nl/values-nl.xml:501:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fr/values-fr.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fr/values-fr.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fr/values-fr.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-fr/values-fr.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-he/values-he.xml:75:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-he/values-he.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-he/values-he.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+/home/runner/work/SyTube/SyTube/common/build/intermediates/packaged_res/release/packageReleaseResources/values-he/values-he.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+
+> Task :appupdatechecker2:processReleaseManifest
+> Task :common:processReleaseManifest
+> Task :doubletapplayerview-media3:extractDeepLinksRelease
+> Task :filepicker-lib:extractDeepLinksRelease
+> Task :doubletapplayerview-media3:processReleaseManifest
+> Task :filepicker-lib:processReleaseManifest
+> Task :j2v8:extractDeepLinksRelease
+> Task :mediaserviceinterfaces:extractDeepLinksRelease
+> Task :j2v8:processReleaseManifest
+> Task :sabr-media3:extractDeepLinksRelease
+> Task :mediaserviceinterfaces:processReleaseManifest
+> Task :sharedutils:extractDeepLinksRelease
+> Task :sharedutils:processReleaseManifest
+> Task :sabr-media3:processReleaseManifest
+> Task :slidableactivity:extractDeepLinksRelease
+> Task :smarttubetv:extractDeepLinksStmobileRelease
+> Task :youtubeapi:extractDeepLinksRelease
+> Task :slidableactivity:processReleaseManifest
+> Task :youtubeapi:mapReleaseSourceSetPaths
+> Task :youtubeapi:processReleaseManifest
+> Task :smarttubetv:processStmobileReleaseMainManifest
+> Task :smarttubetv:processStmobileReleaseManifest
+> Task :youtubeapi:compileReleaseLibraryResources
+> Task :smarttubetv:desugarStmobileReleaseFileDependencies
+> Task :smarttubetv:mergeStmobileReleaseStartupProfile
+> Task :smarttubetv:processStmobileReleaseManifestForPackage
+> Task :appupdatechecker2:prepareReleaseArtProfile
+> Task :common:prepareReleaseArtProfile
+> Task :doubletapplayerview-media3:prepareReleaseArtProfile
+> Task :filepicker-lib:prepareReleaseArtProfile
+> Task :j2v8:prepareReleaseArtProfile
+> Task :mediaserviceinterfaces:prepareReleaseArtProfile
+> Task :sabr-media3:prepareReleaseArtProfile
+> Task :sharedutils:prepareReleaseArtProfile
+> Task :slidableactivity:prepareReleaseArtProfile
+> Task :youtubeapi:prepareReleaseArtProfile
+> Task :smarttubetv:mergeStmobileReleaseArtProfile
+> Task :mediaserviceinterfaces:bundleLibRuntimeToJarRelease
+> Task :appupdatechecker2:bundleLibRuntimeToJarRelease
+> Task :sharedutils:bundleLibRuntimeToJarRelease
+> Task :doubletapplayerview-media3:bundleLibRuntimeToJarRelease
+> Task :sabr-media3:bundleLibRuntimeToJarRelease
+> Task :smarttubetv:processStmobileReleaseResources
+> Task :filepicker-lib:bundleLibRuntimeToJarRelease
+> Task :slidableactivity:bundleLibRuntimeToJarRelease
+> Task :j2v8:bundleLibRuntimeToJarRelease
+> Task :appupdatechecker2:generateReleaseAssets UP-TO-DATE
+> Task :appupdatechecker2:mergeReleaseAssets
+> Task :common:generateReleaseAssets UP-TO-DATE
+> Task :common:mergeReleaseAssets
+> Task :doubletapplayerview-media3:generateReleaseAssets UP-TO-DATE
+> Task :doubletapplayerview-media3:mergeReleaseAssets
+> Task :filepicker-lib:generateReleaseAssets UP-TO-DATE
+> Task :filepicker-lib:mergeReleaseAssets
+> Task :j2v8:generateReleaseAssets UP-TO-DATE
+> Task :j2v8:mergeReleaseAssets
+> Task :mediaserviceinterfaces:generateReleaseAssets UP-TO-DATE
+> Task :mediaserviceinterfaces:mergeReleaseAssets
+> Task :sabr-media3:generateReleaseAssets UP-TO-DATE
+> Task :sabr-media3:generateSabrLegalAssets
+> Task :sabr-media3:mergeReleaseAssets
+> Task :sharedutils:generateReleaseAssets UP-TO-DATE
+> Task :sharedutils:mergeReleaseAssets
+> Task :slidableactivity:generateReleaseAssets UP-TO-DATE
+> Task :slidableactivity:mergeReleaseAssets
+> Task :smarttubetv:generateStmobileReleaseAssets UP-TO-DATE
+> Task :youtubeapi:generateReleaseAssets UP-TO-DATE
+> Task :youtubeapi:mergeReleaseAssets
+> Task :smarttubetv:extractStmobileReleaseVersionControlInfo
+> Task :appupdatechecker2:extractProguardFiles
+> Task :sharedutils:processReleaseJavaRes
+> Task :sharedutils:createFullJarRelease
+> Task :sharedutils:extractProguardFiles
+> Task :sharedutils:generateReleaseLintModel
+> Task :sharedutils:prepareLintJarForPublish
+> Task :appupdatechecker2:generateReleaseLintVitalModel
+> Task :sharedutils:checkReleaseAarMetadata
+> Task :sharedutils:stripReleaseDebugSymbols NO-SOURCE
+> Task :sharedutils:extractDeepLinksForAarRelease
+> Task :sharedutils:copyReleaseJniLibsProjectAndLocalJars
+> Task :sharedutils:mergeReleaseGeneratedProguardFiles
+> Task :sharedutils:mergeReleaseConsumerProguardFiles
+> Task :sharedutils:mergeReleaseJavaResource
+> Task :sharedutils:writeReleaseLintModelMetadata
+> Task :appupdatechecker2:prepareLintJarForPublish
+> Task :appupdatechecker2:processReleaseJavaRes NO-SOURCE
+> Task :appupdatechecker2:createFullJarRelease
+> Task :appupdatechecker2:generateReleaseLintModel
+> Task :common:extractProguardFiles
+> Task :filepicker-lib:processReleaseJavaRes NO-SOURCE
+> Task :filepicker-lib:createFullJarRelease
+> Task :filepicker-lib:extractProguardFiles
+> Task :filepicker-lib:generateReleaseLintModel
+> Task :filepicker-lib:prepareLintJarForPublish
+> Task :j2v8:processReleaseJavaRes
+> Task :j2v8:createFullJarRelease
+> Task :j2v8:extractProguardFiles
+> Task :j2v8:generateReleaseLintModel
+> Task :j2v8:prepareLintJarForPublish
+> Task :youtubeapi:compileReleaseKotlin
+> Task :mediaserviceinterfaces:processReleaseJavaRes NO-SOURCE
+> Task :mediaserviceinterfaces:createFullJarRelease
+> Task :mediaserviceinterfaces:extractProguardFiles
+> Task :mediaserviceinterfaces:generateReleaseLintModel
+> Task :mediaserviceinterfaces:prepareLintJarForPublish
+> Task :slidableactivity:processReleaseJavaRes NO-SOURCE
+> Task :slidableactivity:createFullJarRelease
+> Task :slidableactivity:extractProguardFiles
+> Task :slidableactivity:generateReleaseLintModel
+> Task :slidableactivity:prepareLintJarForPublish
+> Task :youtubeapi:extractProguardFiles
+> Task :youtubeapi:prepareLintJarForPublish
+> Task :youtubeapi:checkReleaseAarMetadata
+> Task :youtubeapi:stripReleaseDebugSymbols NO-SOURCE
+> Task :youtubeapi:copyReleaseJniLibsProjectAndLocalJars
+> Task :youtubeapi:extractDeepLinksForAarRelease
+> Task :youtubeapi:extractReleaseAnnotations
+> Task :mediaserviceinterfaces:checkReleaseAarMetadata
+> Task :mediaserviceinterfaces:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaserviceinterfaces:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaserviceinterfaces:extractDeepLinksForAarRelease
+> Task :mediaserviceinterfaces:extractReleaseAnnotations
+> Task :mediaserviceinterfaces:mergeReleaseGeneratedProguardFiles
+> Task :mediaserviceinterfaces:mergeReleaseConsumerProguardFiles
+> Task :mediaserviceinterfaces:mergeReleaseJavaResource
+> Task :mediaserviceinterfaces:syncReleaseLibJars
+> Task :mediaserviceinterfaces:bundleReleaseLocalLintAar
+> Task :appupdatechecker2:checkReleaseAarMetadata
+> Task :appupdatechecker2:stripReleaseDebugSymbols NO-SOURCE
+> Task :appupdatechecker2:copyReleaseJniLibsProjectAndLocalJars
+> Task :appupdatechecker2:extractDeepLinksForAarRelease
+> Task :appupdatechecker2:extractReleaseAnnotations
+> Task :appupdatechecker2:mergeReleaseGeneratedProguardFiles
+> Task :appupdatechecker2:mergeReleaseConsumerProguardFiles
+> Task :appupdatechecker2:mergeReleaseJavaResource
+> Task :appupdatechecker2:syncReleaseLibJars
+> Task :appupdatechecker2:bundleReleaseLocalLintAar
+> Task :filepicker-lib:checkReleaseAarMetadata
+> Task :filepicker-lib:stripReleaseDebugSymbols NO-SOURCE
+> Task :filepicker-lib:copyReleaseJniLibsProjectAndLocalJars
+> Task :filepicker-lib:extractDeepLinksForAarRelease
+> Task :filepicker-lib:extractReleaseAnnotations
+> Task :filepicker-lib:mergeReleaseGeneratedProguardFiles
+> Task :filepicker-lib:mergeReleaseConsumerProguardFiles
+> Task :filepicker-lib:mergeReleaseJavaResource
+> Task :filepicker-lib:syncReleaseLibJars
+> Task :filepicker-lib:bundleReleaseLocalLintAar
+> Task :slidableactivity:checkReleaseAarMetadata
+> Task :slidableactivity:stripReleaseDebugSymbols NO-SOURCE
+> Task :slidableactivity:copyReleaseJniLibsProjectAndLocalJars
+> Task :slidableactivity:extractDeepLinksForAarRelease
+> Task :slidableactivity:extractReleaseAnnotations
+> Task :slidableactivity:mergeReleaseGeneratedProguardFiles
+> Task :slidableactivity:mergeReleaseConsumerProguardFiles
+> Task :slidableactivity:mergeReleaseJavaResource
+> Task :slidableactivity:syncReleaseLibJars
+> Task :slidableactivity:bundleReleaseLocalLintAar
+> Task :j2v8:checkReleaseAarMetadata
+
+> Task :j2v8:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libj2v8.so. Run with --info option to learn more.
+
+> Task :j2v8:copyReleaseJniLibsProjectAndLocalJars
+> Task :j2v8:extractDeepLinksForAarRelease
+> Task :j2v8:extractReleaseAnnotations
+> Task :j2v8:mergeReleaseGeneratedProguardFiles
+> Task :j2v8:mergeReleaseConsumerProguardFiles
+> Task :j2v8:mergeReleaseJavaResource
+> Task :j2v8:syncReleaseLibJars
+> Task :j2v8:bundleReleaseLocalLintAar
+> Task :smarttubetv:mergeExtDexStmobileRelease
+> Task :appupdatechecker2:writeReleaseLintModelMetadata
+> Task :filepicker-lib:writeReleaseLintModelMetadata
+> Task :j2v8:writeReleaseLintModelMetadata
+> Task :mediaserviceinterfaces:writeReleaseLintModelMetadata
+> Task :slidableactivity:writeReleaseLintModelMetadata
+> Task :youtubeapi:writeReleaseLintModelMetadata
+> Task :common:prepareLintJarForPublish
+> Task :doubletapplayerview-media3:extractProguardFiles
+> Task :doubletapplayerview-media3:generateReleaseLintVitalModel
+> Task :doubletapplayerview-media3:prepareLintJarForPublish
+> Task :filepicker-lib:generateReleaseLintVitalModel
+> Task :sharedutils:extractReleaseAnnotations
+> Task :sharedutils:syncReleaseLibJars
+> Task :sharedutils:bundleReleaseLocalLintAar
+> Task :filepicker-lib:lintVitalAnalyzeRelease
+> Task :j2v8:generateReleaseLintVitalModel
+> Task :appupdatechecker2:lintVitalAnalyzeRelease
+> Task :mediaserviceinterfaces:generateReleaseLintVitalModel
+> Task :j2v8:lintVitalAnalyzeRelease
+> Task :sabr-media3:extractProguardFiles
+> Task :sabr-media3:generateReleaseLintVitalModel
+> Task :mediaserviceinterfaces:lintVitalAnalyzeRelease
+> Task :sabr-media3:prepareLintJarForPublish
+> Task :sharedutils:generateReleaseLintVitalModel
+> Task :sabr-media3:lintVitalAnalyzeRelease
+> Task :slidableactivity:generateReleaseLintVitalModel
+> Task :slidableactivity:lintVitalAnalyzeRelease
+> Task :doubletapplayerview-media3:processReleaseJavaRes
+> Task :doubletapplayerview-media3:createFullJarRelease
+> Task :doubletapplayerview-media3:generateReleaseLintModel
+> Task :sabr-media3:processReleaseJavaRes NO-SOURCE
+> Task :sabr-media3:createFullJarRelease
+> Task :sabr-media3:generateReleaseLintModel
+> Task :smarttubetv:extractProguardFiles
+> Task :common:checkReleaseAarMetadata
+> Task :common:stripReleaseDebugSymbols NO-SOURCE
+> Task :common:copyReleaseJniLibsProjectAndLocalJars
+> Task :common:extractDeepLinksForAarRelease
+> Task :doubletapplayerview-media3:checkReleaseAarMetadata
+> Task :doubletapplayerview-media3:stripReleaseDebugSymbols NO-SOURCE
+> Task :doubletapplayerview-media3:copyReleaseJniLibsProjectAndLocalJars
+> Task :doubletapplayerview-media3:extractDeepLinksForAarRelease
+> Task :doubletapplayerview-media3:extractReleaseAnnotations
+> Task :doubletapplayerview-media3:mergeReleaseGeneratedProguardFiles
+> Task :doubletapplayerview-media3:mergeReleaseConsumerProguardFiles
+> Task :doubletapplayerview-media3:mergeReleaseJavaResource
+> Task :doubletapplayerview-media3:syncReleaseLibJars
+> Task :doubletapplayerview-media3:bundleReleaseLocalLintAar
+> Task :sabr-media3:checkReleaseAarMetadata
+> Task :sabr-media3:stripReleaseDebugSymbols NO-SOURCE
+> Task :sabr-media3:copyReleaseJniLibsProjectAndLocalJars
+> Task :sabr-media3:extractDeepLinksForAarRelease
+> Task :sabr-media3:extractReleaseAnnotations
+> Task :sabr-media3:mergeReleaseGeneratedProguardFiles
+> Task :sabr-media3:mergeReleaseConsumerProguardFiles
+> Task :sabr-media3:mergeReleaseJavaResource
+> Task :sabr-media3:syncReleaseLibJars
+> Task :sabr-media3:bundleReleaseLocalLintAar
+> Task :common:writeReleaseLintModelMetadata
+> Task :doubletapplayerview-media3:writeReleaseLintModelMetadata
+> Task :sabr-media3:writeReleaseLintModelMetadata
+
+> Task :youtubeapi:compileReleaseKotlin
+w: file:///home/runner/work/SyTube/SyTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenV8.kt:350:13 Condition is always 'false'.
+w: file:///home/runner/work/SyTube/SyTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView.kt:357:13 Condition is always 'false'.
+w: file:///home/runner/work/SyTube/SyTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView2.kt:365:13 Condition is always 'false'.
+w: file:///home/runner/work/SyTube/SyTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView3.kt:367:13 Condition is always 'false'.
+
+> Task :doubletapplayerview-media3:lintVitalAnalyzeRelease
+> Task :smarttubetv:validateSigningStmobileRelease
+> Task :smarttubetv:writeStmobileReleaseAppMetadata
+> Task :smarttubetv:writeStmobileReleaseSigningConfigVersions
+
+> Task :youtubeapi:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :smarttubetv:optimizeStmobileReleaseResources
+> Task :youtubeapi:bundleLibCompileToJarRelease
+> Task :youtubeapi:bundleLibRuntimeToJarRelease
+> Task :youtubeapi:bundleLibRuntimeToDirRelease
+> Task :common:compileReleaseKotlin
+> Task :sharedutils:lintVitalAnalyzeRelease
+
+> Task :common:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :common:bundleLibCompileToJarRelease
+> Task :common:bundleLibRuntimeToDirRelease
+> Task :smarttubetv:compileStmobileReleaseKotlin NO-SOURCE
+
+> Task :smarttubetv:compileStmobileReleaseJavaWithJavac
+Note: [1] Wrote GeneratedAppGlideModule with: [com.bumptech.glide.integration.webp.WebpGlideLibraryModule]
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :smarttubetv:dexBuilderStmobileRelease
+> Task :common:bundleLibRuntimeToJarRelease
+> Task :youtubeapi:processReleaseJavaRes
+> Task :youtubeapi:createFullJarRelease
+> Task :youtubeapi:generateReleaseLintModel
+> Task :common:generateReleaseLintVitalModel
+> Task :youtubeapi:mergeReleaseGeneratedProguardFiles
+> Task :youtubeapi:mergeReleaseConsumerProguardFiles
+> Task :youtubeapi:mergeReleaseJavaResource
+> Task :common:processReleaseJavaRes
+> Task :youtubeapi:syncReleaseLibJars
+> Task :youtubeapi:bundleReleaseLocalLintAar
+> Task :common:createFullJarRelease
+> Task :common:generateReleaseLintModel
+> Task :smarttubetv:generateStmobileReleaseLintVitalReportModel
+> Task :common:extractReleaseAnnotations
+> Task :common:mergeReleaseGeneratedProguardFiles
+> Task :common:mergeReleaseConsumerProguardFiles
+> Task :common:mergeReleaseJavaResource
+> Task :common:syncReleaseLibJars
+> Task :common:bundleReleaseLocalLintAar
+> Task :smarttubetv:mergeStmobileReleaseGlobalSynthetics
+> Task :youtubeapi:generateReleaseLintVitalModel
+> Task :smarttubetv:processStmobileReleaseJavaRes
+> Task :smarttubetv:mergeStmobileReleaseJavaResource
+> Task :smarttubetv:mergeDexStmobileRelease
+> Task :smarttubetv:compileStmobileReleaseArtProfile
+> Task :common:lintVitalAnalyzeRelease
+> Task :smarttubetv:generateStmobileReleaseEmbeddedArtProfile
+> Task :smarttubetv:mergeStmobileReleaseAssets
+> Task :smarttubetv:compressStmobileReleaseAssets
+> Task :youtubeapi:lintVitalAnalyzeRelease
+> Task :smarttubetv:lintVitalAnalyzeStmobileRelease
+> Task :smarttubetv:lintVitalReportStmobileRelease
+> Task :smarttubetv:lintVitalStmobileRelease
+> Task :smarttubetv:packageStmobileRelease
+> Task :smarttubetv:createStmobileReleaseApkListingFileRedirect
+> Task :smarttubetv:copyRenamedApksForStmobileRelease
+> Task :smarttubetv:assembleStmobileRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797902701049.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/SyTube/SyTube/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 33s
+415 actionable tasks: 415 executed
