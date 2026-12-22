@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: write
+  # Deleting the build artifact through the API once the release is uploaded (below).
+  actions: write
 
 concurrency:
   # Stable and dev build in parallel; each branch has its own release channel.
@@ -129,6 +131,7 @@ jobs:
           cat dist/sytube.json
 
       - name: Upload APK artifact
+        id: artifact
         uses: actions/upload-artifact@v4
         with:
           name: SyTube-${{ steps.version.outputs.tag }}
@@ -172,6 +175,23 @@ jobs:
           make_latest: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # The release (or the dev prerelease above) now holds the files, so the Actions artifact
+      # is a second copy nobody downloads: delete it right away instead of letting it sit in
+      # Actions storage until expiry. Runs on either channel, after whichever upload finished.
+      - name: Delete build artifact
+        shell: bash
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_ID: ${{ steps.artifact.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ARTIFACT_ID}" ]; then
+            echo "::warning::No uploaded artifact id to delete, skipping."
+            exit 0
+          fi
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}"
 
       # Temporary diagnostics for the first-run environment: the Actions log viewer needs a
       # signed-in session, so publish the failing Gradle tail to a throwaway branch instead.
