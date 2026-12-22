@@ -258,7 +258,7 @@ public final class GlassDrawable extends Drawable {
         if (mTintColor != 0) {
             // a message pill: the app message pill's flat hairline (SheetGlass), not the buttons' light
             mRim.setColor(mTintColor == LIGHT_TINT ? 0x1A000000 // a light page pill: a dark hairline
-                    : androidx.core.content.ContextCompat.getColor(mHost.getContext(), com.liskovsoft.smartyoutubetv2.tv.R.color.mobile_toast_rim));
+                    : androidx.core.content.ContextCompat.getColor(mHost.getContext(), com.liskovsoft.smartyoutubetv2.tv.R.color.mobile_glass_toast_rim));
             mRecordedX = Integer.MIN_VALUE;
             return;
         }
